@@ -115,6 +115,16 @@ The export uses this repository’s plugin version from npm. For an unpublished 
 `vp pack` and `pnpm pack --pack-destination ./starter-pack`, then pass
 `--tarball ./starter-pack/<package>.tgz` to the export command.
 
+### Run the TanStack demo with Docker
+
+From the repository root, run `docker compose up --build` and open <http://localhost:3000>.
+The local demo uses in-memory data. Set `DEMO_PORT` to use a different localhost port.
+
+To exercise Flutterwave checkout, put `FLUTTERWAVE_PUBLIC_KEY`, `FLUTTERWAVE_SECRET_KEY`, and
+`FLUTTERWAVE_SECRET_HASH` from your sandbox account in a local `.env.docker` file. See the
+[TanStack demo setup](examples/tanstack/README.md) for the remaining optional settings. Stop the
+demo with `docker compose down`.
+
 ## Better Auth Flutterwave agent skills
 
 - [Set up Flutterwave payments with Better Auth](skills/better-auth-flutterwave-setup/SKILL.md)
@@ -141,6 +151,8 @@ pnpm exec intent load better-auth-flutterwave#better-auth-flutterwave-setup
 ```
 
 ## Development
+
+See the [contributor guide](CONTRIBUTING.md) for issue reporting and release notes.
 
 ```sh
 vp install

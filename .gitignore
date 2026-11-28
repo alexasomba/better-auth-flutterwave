@@ -46,3 +46,5 @@ typecheck_output*
 GEMINI.md
 
 .vitest/
+
+.env.docker
