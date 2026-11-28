@@ -1,0 +1,26 @@
+name: Integration request
+description: Request support for a Flutterwave API capability, framework, or runtime.
+title: "[Integration]: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: integration
+    attributes:
+      label: API capability, framework, or runtime
+      description: Name the integration and include its version if relevant.
+    validations:
+      required: true
+  - type: input
+    id: documentation
+    attributes:
+      label: Official documentation
+      description: Link to the API, framework, or runtime documentation.
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Use case and sandbox observations
+      description: Describe what you want to build, what you tried, and any relevant results. Redact credentials and customer data.
+    validations:
+      required: true

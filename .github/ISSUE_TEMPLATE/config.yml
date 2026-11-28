@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read the plugin documentation
+    url: https://github.com/alexasomba/better-auth-flutterwave#readme
+    about: Find installation, billing, webhook, and starter instructions.
+  - name: Report a security vulnerability privately
+    url: https://github.com/alexasomba/better-auth-flutterwave/security/advisories/new
+    about: Send a private report to the maintainers.
