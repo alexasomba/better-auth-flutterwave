@@ -1,0 +1,6 @@
+interface:
+  display_name: "Better Auth Flutterwave Hono"
+  short_description: "Hono Worker checkout and webhook routing"
+  default_prompt: "Use $flutterwave-hono to wire Flutterwave checkout and verification into a Hono Worker."
+policy:
+  allow_implicit_invocation: true

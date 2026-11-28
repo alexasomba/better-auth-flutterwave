@@ -115,7 +115,8 @@ sin publicar, ejecuta `vp pack` y `pnpm pack --pack-destination ./starter-pack`.
 
 ## Skills para agentes
 
-El paquete incluye [diez skills para agentes](skills/) junto al código.
+El paquete incluye [skills para agentes](skills/) junto al código, con guías de pagos para
+[Next.js](skills/flutterwave-nextjs/SKILL.md) y [Hono](skills/flutterwave-hono/SKILL.md).
 
 - Con [pnpm 12.11 o posterior](https://pnpm.io/agent-skills), instala el paquete directamente en
   tu proyecto y ejecuta `pnpm approve` para revisar sus skills. pnpm enlaza las aprobadas en los

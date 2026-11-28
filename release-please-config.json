@@ -35,6 +35,14 @@
         },
         {
           "type": "generic",
+          "path": "skills/flutterwave-hono/SKILL.md"
+        },
+        {
+          "type": "generic",
+          "path": "skills/flutterwave-nextjs/SKILL.md"
+        },
+        {
+          "type": "generic",
           "path": "skills/flutterwave-catalog-limits/SKILL.md"
         },
         {
