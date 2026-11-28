@@ -1,21 +1,6 @@
-# Security Policy
+# Reporting a security vulnerability
 
-## Supported Versions
+Submit vulnerabilities through [GitHub private vulnerability reporting](https://github.com/alexasomba/better-auth-flutterwave/security/advisories/new).
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
-
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
-
-## Reporting a Vulnerability
-
-Use this section to tell people how to report a vulnerability.
-
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Include the affected package versions, impact, and a minimal reproduction. Use test data and
+redact API keys, webhook secrets, cookies, and customer information from the report.

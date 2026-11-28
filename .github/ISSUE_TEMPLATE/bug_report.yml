@@ -1,0 +1,29 @@
+name: Bug report
+description: Report unexpected behavior in the Flutterwave Better Auth plugin or a starter.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Use sandbox data and redact API keys, webhook secrets, cookies, and customer data from logs and examples.
+  - type: input
+    id: versions
+    attributes:
+      label: Package and runtime versions
+      description: Include better-auth-flutterwave, Better Auth, Node.js, and your framework or starter.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Share a minimal reproduction or describe the setup and the steps that trigger the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      description: Include any relevant redacted errors or HTTP responses.
+    validations:
+      required: true
