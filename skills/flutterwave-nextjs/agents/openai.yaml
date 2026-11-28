@@ -1,0 +1,6 @@
+interface:
+  display_name: "Better Auth Flutterwave Next.js"
+  short_description: "Next.js App Router checkout and verification"
+  default_prompt: "Use $flutterwave-nextjs to wire Flutterwave checkout and verification into a Next.js App Router app."
+policy:
+  allow_implicit_invocation: true

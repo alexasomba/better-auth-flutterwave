@@ -135,6 +135,8 @@ demo with `docker compose down`.
 - [Flutterwave organization billing and marketplace splits](skills/flutterwave-organization-billing/SKILL.md)
 - [Better Auth Flutterwave database schema and migrations](skills/flutterwave-schema-migrations/SKILL.md)
 - [Flutterwave payments in TanStack Start with Better Auth](skills/flutterwave-tanstack-start/SKILL.md)
+- [Flutterwave payments in the Next.js App Router](skills/flutterwave-nextjs/SKILL.md)
+- [Flutterwave payments in Hono on Cloudflare Workers](skills/flutterwave-hono/SKILL.md)
 - [Test Flutterwave payments and webhooks with Better Auth](skills/flutterwave-testing-fixtures/SKILL.md)
 - [Flutterwave webhook signature verification and event handling](skills/flutterwave-webhooks-events/SKILL.md)
 

@@ -118,7 +118,8 @@ ensuite `--tarball ./starter-pack/<paquet>.tgz` à la commande d’export.
 
 ## Skills pour agents
 
-Le package inclut [dix skills pour agents](skills/) avec le code.
+Le package inclut [des skills pour agents](skills/) avec le code, dont des guides de paiement pour
+[Next.js](skills/flutterwave-nextjs/SKILL.md) et [Hono](skills/flutterwave-hono/SKILL.md).
 
 - Avec [pnpm 12.11 ou ultérieur](https://pnpm.io/agent-skills), installez le package directement
   dans votre projet et exécutez `pnpm approve` pour examiner ses skills. pnpm crée des liens vers
