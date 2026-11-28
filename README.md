@@ -13,6 +13,8 @@ npm install better-auth better-auth-flutterwave
 Requires Node.js 22 or newer and Better Auth `>=1.4.22 <2`. Tested with Better Auth 1.4.22, 1.5.6,
 1.6.35, 1.7.7, and 1.7.28.
 
+See the [API and compatibility policy](COMPATIBILITY.md).
+
 ## Configure
 
 Add the server plugin to your Better Auth instance and keep these credentials in your server

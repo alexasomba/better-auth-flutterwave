@@ -22,10 +22,13 @@ export function getAllowedSubscriptionChannels(
   return Array.isArray(channels) && channels.length > 0 ? channels : undefined;
 }
 
-export async function hmacSha256Base64(secret: string, message: string): Promise<string> {
+export async function hmacSha256Base64(
+  secret: string,
+  message: string | Uint8Array<ArrayBuffer>,
+): Promise<string> {
   const encoder = new TextEncoder();
   const keyData = encoder.encode(secret);
-  const msgData = encoder.encode(message);
+  const body = typeof message === "string" ? encoder.encode(message) : message;
 
   const crypto = globalThis.crypto;
   if (crypto !== undefined && crypto !== null && "subtle" in crypto) {
@@ -33,12 +36,12 @@ export async function hmacSha256Base64(secret: string, message: string): Promise
     const key = await subtle.importKey("raw", keyData, { name: "HMAC", hash: "SHA-256" }, false, [
       "sign",
     ]);
-    const signature = await subtle.sign("HMAC", key, msgData);
+    const signature = await subtle.sign("HMAC", key, body);
     return NodeBuffer.from(signature).toString("base64");
   }
 
   const { createHmac } = await import("node:crypto");
-  return createHmac("sha256", secret).update(message).digest("base64");
+  return createHmac("sha256", secret).update(body).digest("base64");
 }
 
 export function timingSafeEqualString(left: string, right: string): boolean {
