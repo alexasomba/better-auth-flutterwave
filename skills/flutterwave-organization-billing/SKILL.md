@@ -3,7 +3,7 @@ name: flutterwave-organization-billing
 description: Configure Flutterwave billing for Better Auth organizations. Use for organization checkout, billing permissions, or marketplace splits with approved subaccounts.
 metadata:
   library: "better-auth-flutterwave"
-  library_version: "1.0.0" # x-release-please-version
+  library_version: "1.0.1" # x-release-please-version
 compatibility: "Node.js >=22 and Better Auth >=1.4.22 <2"
 ---
 

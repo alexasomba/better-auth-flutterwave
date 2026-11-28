@@ -3,7 +3,7 @@ name: flutterwave-webhooks-events
 description: Verify Flutterwave webhook signatures in Better Auth. Use for modern HMAC-SHA256 signatures, legacy verif-hash, event deduplication, retries, and reconciliation.
 metadata:
   library: "better-auth-flutterwave"
-  library_version: "1.0.0" # x-release-please-version
+  library_version: "1.0.1" # x-release-please-version
 compatibility: "Node.js >=22 and Better Auth >=1.4.22 <2"
 ---
 
