@@ -98,6 +98,20 @@ en attente avant de la traiter.
 Lancez [l'exemple TanStack Start](examples/tanstack/README.fr-FR.md) pour tester la connexion,
 les paiements d'organisation, les abonnements et la facturation persistante sur D1.
 
+Téléchargez `tanstack-starter.tar.gz` depuis une [version sur GitHub](https://github.com/alexasomba/better-auth-flutterwave/releases)
+pour démarrer hors de cet espace de travail. Extrayez l’archive et suivez le README inclus.
+
+Pour exporter le modèle localement, exécutez cette commande depuis la racine du dépôt avec une
+nouvelle destination :
+
+```sh
+pnpm starter:export tanstack ./flutterwave-starter
+```
+
+L’export utilise la version npm du plugin correspondant à ce dépôt. Pour une version encore
+non publiée, exécutez `vp pack` puis `pnpm pack --pack-destination ./starter-pack`. Ajoutez
+ensuite `--tarball ./starter-pack/<paquet>.tgz` à la commande d’export.
+
 ## Skills pour agents
 
 Le package inclut [dix skills pour agents](skills/) avec le code.

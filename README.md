@@ -95,6 +95,19 @@ and matching the pending order before fulfillment.
 Run the [TanStack Start example](examples/tanstack/README.md) for login, organization checkout,
 subscriptions, and a persistent D1 billing mode.
 
+Download `tanstack-starter.tar.gz` from a [GitHub Release](https://github.com/alexasomba/better-auth-flutterwave/releases)
+to start outside this workspace. Extract it and follow the included README.
+
+To export a starter locally, run this command from the repository root with a new destination:
+
+```sh
+pnpm starter:export tanstack ./flutterwave-starter
+```
+
+The export uses this repository’s plugin version from npm. For an unpublished build, run
+`vp pack` and `pnpm pack --pack-destination ./starter-pack`, then pass
+`--tarball ./starter-pack/<package>.tgz` to the export command.
+
 ## Agent skills
 
 The package ships [ten agent skills](skills/) alongside its code.

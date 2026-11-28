@@ -75,6 +75,7 @@
     "lint": "vp lint src",
     "lint:package": "publint run --strict",
     "lint:types": "node scripts/lint-types-packed.mjs",
+    "starter:export": "node scripts/export-starter.mjs",
     "prepublishOnly": "vp check && vp test run && vp pack && pnpm run lint:package && pnpm run lint:types",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },

@@ -6,27 +6,21 @@ This application demonstrates Better Auth sessions, organization authorization, 
 Standard checkout, verified transactions, native and local subscriptions, a local product catalog,
 subscription cancellation/restoration, transaction history, and trusted server operations.
 
-## Environment
+## Run locally
 
-Create `examples/tanstack/.dev.vars` for local development.
+Use Node 22.23.5 (minimum 22.22.2) and pnpm 12.23.0. If you cloned the plugin repository, run
+`vp install` and `vp pack` from its root first.
 
-```env
-FLUTTERWAVE_PUBLIC_KEY=FLWPUBK_TEST-...
-FLUTTERWAVE_SECRET_KEY=FLWSECK_TEST-...
-FLUTTERWAVE_SECRET_HASH=your-dashboard-webhook-secret-hash
-BETTER_AUTH_SECRET=...
-BETTER_AUTH_URL=http://localhost:3000
+From the demo or extracted starter directory, copy `.dev.vars.example` to the Git-ignored
+`.dev.vars`. Set a local Better Auth secret and your Flutterwave sandbox credentials for checkout.
+
+```sh
+cp .dev.vars.example .dev.vars
+pnpm install
+pnpm run dev
 ```
 
-Use Node 22.23.5 (minimum 22.22.2) and pnpm 12.23.0. Vite+ manages the pinned runtime and native pnpm executable. Formatting and linting use `vp fmt` and `vp lint`, including the TanStack Router rules.
-
-Install and run from the repository root. The demo uses Better Auth 1.7.28.
-
-```bash
-vp install
-vp pack
-vp -C examples/tanstack run dev
-```
+Open [http://localhost:3000](http://localhost:3000).
 
 ## Demonstrated flow
 
@@ -60,9 +54,9 @@ For local D1, use the provided placeholder database ID and sandbox-only credenti
 ignored `.dev.vars` file:
 
 ```bash
-vp run db:billing:check
-vp run db:billing:migrate:local
-vp run dev:billing
+pnpm run db:billing:check
+pnpm run db:billing:migrate:local
+pnpm run dev:billing
 ```
 
 You can trigger the schedule locally with:
@@ -86,10 +80,10 @@ an empty local SQLite database and placeholder keys. Regenerate it before the fi
 when changing those schemas:
 
 ```bash
-vp run db:billing:generate
-vp run db:billing:check
-vp run build:billing
-vp run wrangler:dry-run
+pnpm run db:billing:generate
+pnpm run db:billing:check
+pnpm run build:billing
+pnpm run wrangler:dry-run
 ```
 
 After a database has been deployed, create a reviewed incremental migration for later schema
@@ -109,9 +103,9 @@ verify that constraint in their database before enabling concurrent webhook deli
 ## Validation
 
 ```bash
-vp check
-vp test
-vp run build
+pnpm run check:ci
+pnpm run test
+pnpm run build
 ```
 
 Live Flutterwave sandbox tests are opt-in and require sandbox credentials.

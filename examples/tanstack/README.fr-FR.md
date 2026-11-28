@@ -6,27 +6,22 @@ Cette application illustre les sessions Better Auth, l’autorisation des organi
 Standard Checkout, les transactions vérifiées, les abonnements natifs et locaux, un catalogue local de produits,
 l’annulation/restauration d’abonnement, l’historique des transactions et les opérations serveur de confiance.
 
-## Environnement
+## Exécution locale
 
-Créez `examples/tanstack/.dev.vars` pour le développement local.
+Utilisez Node 22.23.5 (minimum 22.22.2) et pnpm 12.23.0. Si vous avez cloné le dépôt du plugin,
+exécutez d’abord `vp install` et `vp pack` depuis sa racine.
 
-```env
-FLUTTERWAVE_PUBLIC_KEY=FLWPUBK_TEST-...
-FLUTTERWAVE_SECRET_KEY=FLWSECK_TEST-...
-FLUTTERWAVE_SECRET_HASH=your-dashboard-webhook-secret-hash
-BETTER_AUTH_SECRET=...
-BETTER_AUTH_URL=http://localhost:3000
+Depuis le dossier de la démo ou du modèle extrait, copiez `.dev.vars.example` dans le fichier
+`.dev.vars`, ignoré par Git. Configurez un secret Better Auth local et vos identifiants de test
+Flutterwave pour le paiement.
+
+```sh
+cp .dev.vars.example .dev.vars
+pnpm install
+pnpm run dev
 ```
 
-Utilisez Node 22.23.5 (minimum 22.22.2) et pnpm 12.23.0. Vite+ gère le runtime épinglé et l’exécutable pnpm natif. Le formatage et le lint utilisent `vp fmt` et `vp lint`, y compris les règles TanStack Router.
-
-Installez et lancez depuis la racine du dépôt. La démo utilise Better Auth 1.7.28.
-
-```bash
-vp install
-vp pack
-vp -C examples/tanstack run dev
-```
+Ouvrez [http://localhost:3000](http://localhost:3000).
 
 ## Parcours présenté
 
@@ -60,9 +55,9 @@ Pour D1 local, utilisez l’ID de base de données factice fourni et des identif
 fichier `.dev.vars` ignoré par Git :
 
 ```bash
-vp run db:billing:check
-vp run db:billing:migrate:local
-vp run dev:billing
+pnpm run db:billing:check
+pnpm run db:billing:migrate:local
+pnpm run dev:billing
 ```
 
 Vous pouvez déclencher la planification localement avec :
@@ -85,10 +80,10 @@ La migration incluse provient des schémas Better Auth et bibliothèque install�
 une base SQLite locale vide et des clés factices. Régénérez-la avant le premier déploiement si ces schémas changent :
 
 ```bash
-vp run db:billing:generate
-vp run db:billing:check
-vp run build:billing
-vp run wrangler:dry-run
+pnpm run db:billing:generate
+pnpm run db:billing:check
+pnpm run build:billing
+pnpm run wrangler:dry-run
 ```
 
 Après le déploiement d’une base de données, créez une migration incrémentale vérifiée pour les changements ultérieurs du
@@ -108,9 +103,9 @@ vérifier cette contrainte dans leur base avant d’activer les livraisons webho
 ## Validation
 
 ```bash
-vp check
-vp test
-vp run build
+pnpm run check:ci
+pnpm run test
+pnpm run build
 ```
 
 Les tests Flutterwave en direct sur le bac à sable sont facultatifs et nécessitent des identifiants de bac à sable.

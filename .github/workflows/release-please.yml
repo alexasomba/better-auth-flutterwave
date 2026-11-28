@@ -152,3 +152,35 @@ jobs:
       - name: Publish to npmjs with trusted publishing
         if: ${{ env.release_tag != '' && steps.npmjs.outputs.exists != 'true' }}
         run: npm publish "${{ steps.pack.outputs.tarball }}" --access public --provenance --tag latest
+
+      - name: Attach standalone TanStack starter to GitHub Release
+        if: ${{ env.release_tag != '' && hashFiles('scripts/export-starter.mjs') != '' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGE_NAME: ${{ steps.pack.outputs.package_name }}
+        run: |
+          ASSET=tanstack-starter.tar.gz
+          ASSET_EXISTS="$(gh release view "$release_tag" --json assets --jq 'any(.assets[]; .name == "tanstack-starter.tar.gz")')"
+          if [[ "$ASSET_EXISTS" == true ]]; then
+            echo "$ASSET already exists on $release_tag"
+            exit 0
+          fi
+
+          SPEC="$PACKAGE_NAME@$release_version"
+          for attempt in {1..12}; do
+            if [[ "$(npm view "$SPEC" version --registry https://registry.npmjs.org --fetch-retries=0 --fetch-timeout=10000 2>/dev/null)" == "$release_version" ]]; then
+              break
+            fi
+            if [[ "$attempt" == 12 ]]; then
+              echo "::error ::$SPEC is not available on npmjs"
+              exit 1
+            fi
+            sleep 5
+          done
+
+          STARTER="$RUNNER_TEMP/tanstack-starter"
+          pnpm starter:export tanstack "$STARTER"
+          pnpm --dir "$STARTER" install --lockfile-only --strict-peer-dependencies
+          tar -czf "$RUNNER_TEMP/$ASSET" -C "$RUNNER_TEMP" "$(basename "$STARTER")"
+          gh release upload "$release_tag" "$RUNNER_TEMP/$ASSET"

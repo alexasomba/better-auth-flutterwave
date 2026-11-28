@@ -57,6 +57,7 @@ jobs:
         run: pnpm exec vp pack
 
       - name: Inspect packed package manifest
+        id: pack
         shell: bash
         run: |
           PACK_DIR="$RUNNER_TEMP/npm-pack"
@@ -69,6 +70,7 @@ jobs:
             exit 1
           fi
 
+          echo "tarball=$TARBALL" >> "$GITHUB_OUTPUT"
           tar -xOf "$TARBALL" package/package.json > "$PACK_DIR/package.json"
           if grep -q "catalog:" "$PACK_DIR/package.json"; then
             echo "::error ::Packed package.json still contains catalog: specifiers."
@@ -109,3 +111,23 @@ jobs:
         run: |
           pnpm --dir examples/tanstack run build:billing
           pnpm --dir examples/tanstack run wrangler:dry-run
+
+      - name: Validate standalone TanStack starter
+        if: matrix.node == '22'
+        env:
+          PACKAGE_TARBALL: ${{ steps.pack.outputs.tarball }}
+          WRANGLER_SEND_METRICS: "false"
+        shell: bash
+        run: |
+          STARTER="$RUNNER_TEMP/tanstack-starter"
+          pnpm starter:export tanstack "$STARTER" --tarball "$PACKAGE_TARBALL"
+          cd "$STARTER"
+          pnpm install --strict-peer-dependencies
+          pnpm exec tsc6 --noEmit
+          pnpm run check:ci
+          pnpm run test
+          pnpm run db:billing:check
+          pnpm run build
+          pnpm run wrangler:dry-run
+          pnpm run build:billing
+          pnpm run wrangler:dry-run
