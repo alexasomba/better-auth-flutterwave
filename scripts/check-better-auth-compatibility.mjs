@@ -52,7 +52,7 @@ try {
       "pnpm",
       [
         "exec",
-        "tsc6",
+        "tsc",
         "--ignoreConfig",
         "--noEmit",
         "--skipLibCheck",

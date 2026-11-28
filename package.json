@@ -76,7 +76,7 @@
     "lint:package": "publint run --strict",
     "lint:types": "node scripts/lint-types-packed.mjs",
     "prepublishOnly": "vp check && vp test run && vp pack && pnpm run lint:package && pnpm run lint:types",
-    "typecheck": "tsc6 -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
     "@better-fetch/fetch": "catalog:",
@@ -100,5 +100,5 @@
   "engines": {
     "node": ">=22.0.0"
   },
-  "packageManager": "pnpm@12.11.2"
+  "packageManager": "pnpm@12.23.0"
 }

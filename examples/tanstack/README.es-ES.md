@@ -18,7 +18,7 @@ BETTER_AUTH_SECRET=...
 BETTER_AUTH_URL=http://localhost:3000
 ```
 
-Usa Node 22.23.3 (mínimo 22.22.2) y pnpm 12.11.2. Vite+ administra el runtime fijado y el ejecutable nativo de pnpm. El formato y el lint usan `vp fmt` y `vp lint`, incluidas las reglas de TanStack Query y Router.
+Usa Node 22.23.5 (mínimo 22.22.2) y pnpm 12.23.0. Vite+ administra el runtime fijado y el ejecutable nativo de pnpm. El formato y el lint usan `vp fmt` y `vp lint`, incluidas las reglas de TanStack Router.
 
 Instala y ejecuta desde la raíz del repositorio. La demo usa Better Auth 1.7.28.
 
