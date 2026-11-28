@@ -814,7 +814,7 @@ describe("billing lifecycle", () => {
         request: new Request("http://localhost:3000/webhook", {
           method: "POST",
           body: `${raw} `,
-          headers: { "flutterwave-signature": signature },
+          headers: { "flutterwave-signature": signature, "verif-hash": fixture.options.secretHash },
         }),
       }),
     ).rejects.toMatchObject({ status: "UNAUTHORIZED" });

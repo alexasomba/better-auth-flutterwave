@@ -600,7 +600,8 @@ export const flutterwaveWebhook = <P extends string>(options: AnyFlutterwaveOpti
     async (ctx) => {
       const request = getWebhookRequest(ctx as GenericEndpointContext);
       if (!request) throw new APIError("BAD_REQUEST", { message: "Request is missing" });
-      const rawBody = await request.text();
+      const rawBytes = new Uint8Array(await request.arrayBuffer());
+      const rawBody = new TextDecoder().decode(rawBytes);
       const headers = getWebhookHeaders(ctx as GenericEndpointContext);
       const signature = headers?.get("flutterwave-signature");
       const legacyHash = headers?.get("verif-hash");
@@ -610,10 +611,10 @@ export const flutterwaveWebhook = <P extends string>(options: AnyFlutterwaveOpti
       }
       const validV4Signature =
         typeof signature === "string" &&
-        timingSafeEqualString(signature, await hmacSha256Base64(secretHash, rawBody));
+        timingSafeEqualString(signature, await hmacSha256Base64(secretHash, rawBytes));
       const validV3Hash =
         typeof legacyHash === "string" && timingSafeEqualString(legacyHash, secretHash);
-      if (!validV4Signature && !validV3Hash) {
+      if (typeof signature === "string" ? !validV4Signature : !validV3Hash) {
         throw new APIError("UNAUTHORIZED", { message: "Invalid signature" });
       }
 
