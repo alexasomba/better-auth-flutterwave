@@ -88,9 +88,10 @@ declare module "better-auth/client" {
 
 type FlutterwaveClientPluginInstance = Omit<
   BetterAuthClientPlugin,
-  "id" | "$InferServerPlugin" | "getActions"
+  "id" | "version" | "$InferServerPlugin" | "getActions"
 > & {
   id: "flutterwave-client";
+  version: typeof PACKAGE_VERSION;
   $InferServerPlugin: ReturnType<typeof flutterwaveServer>;
   getActions: (
     $fetch: Parameters<NonNullable<BetterAuthClientPlugin["getActions"]>>[0],

@@ -1,11 +1,12 @@
 // @vitest-environment node
-import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
+import { convertV4MiniflareOptions, Miniflare } from "miniflare";
 import { afterEach, describe, expect, it } from "vite-plus/test";
 import { createExampleAuth } from "../lib/auth-config";
+import { createBillingDatabase } from "../lib/billing-database";
 import { runBillingSchedule } from "../lib/billing-schedule";
 
-const databases: DatabaseSync[] = [];
+const workers: Miniflare[] = [];
 const configuration = {
   BETTER_AUTH_URL: "http://localhost:3000",
   BETTER_AUTH_SECRET: "local-test-secret-not-for-production",
@@ -14,22 +15,37 @@ const configuration = {
   FLUTTERWAVE_SECRET_HASH: "test-hash",
 };
 
-function fixture() {
-  const database = new DatabaseSync(":memory:");
-  databases.push(database);
-  database.exec(
-    readFileSync(new URL("../../migrations/0001_billing.sql", import.meta.url), "utf8"),
+async function fixture() {
+  const worker = new Miniflare(
+    convertV4MiniflareOptions({
+      modules: true,
+      script: "",
+      d1Databases: { BILLING_DB: "billing-test" },
+    }),
   );
-  return createExampleAuth(database, configuration);
+  workers.push(worker);
+  const database = await worker.getD1Database("BILLING_DB");
+  const migration = readFileSync(
+    new URL("../../migrations/0001_billing.sql", import.meta.url),
+    "utf8",
+  );
+  await database.batch(
+    migration
+      .split(";")
+      .map((statement) => statement.trim())
+      .filter(Boolean)
+      .map((statement) => database.prepare(statement)),
+  );
+  return createExampleAuth(createBillingDatabase(database), configuration);
 }
 
-afterEach(() => {
-  for (const database of databases.splice(0)) database.close();
+afterEach(async () => {
+  await Promise.all(workers.splice(0).map((worker) => worker.dispose()));
 });
 
 describe("persistent scheduled billing", () => {
   it("ends due paid access using the migrated database and is idempotent", async () => {
-    const instance = fixture();
+    const instance = await fixture();
     const { adapter } = await instance.auth.$context;
     const now = new Date("2026-10-09T12:00:00Z");
     for (const [id, cancelAt] of [
@@ -54,11 +70,16 @@ describe("persistent scheduled billing", () => {
         },
       });
     }
-    await expect(runBillingSchedule(now.getTime(), instance, true)).resolves.toEqual({
-      canceled: 1,
-      failed: [],
-      hasMore: false,
-    });
+    const runs = await Promise.all([
+      runBillingSchedule(now.getTime(), instance, true),
+      runBillingSchedule(now.getTime(), instance, true),
+    ]);
+    expect(runs).toEqual(
+      expect.arrayContaining([
+        { canceled: 0, failed: [], hasMore: false },
+        { canceled: 1, failed: [], hasMore: false },
+      ]),
+    );
     await expect(
       adapter.findOne({ model: "flutterwaveSubscription", where: [{ field: "id", value: "due" }] }),
     ).resolves.toMatchObject({ status: "canceled", cancelAtPeriodEnd: false, endedAt: now });
@@ -74,7 +95,7 @@ describe("persistent scheduled billing", () => {
   });
 
   it("enforces webhook event uniqueness in the actual migration", async () => {
-    const { auth } = fixture();
+    const { auth } = await fixture();
     const { adapter } = await auth.$context;
     const data = {
       eventId: "same-delivery",
@@ -89,7 +110,7 @@ describe("persistent scheduled billing", () => {
   });
 
   it("refuses scheduled processing without persistence or provider configuration", async () => {
-    const instance = fixture();
+    const instance = await fixture();
     await expect(runBillingSchedule(Date.now(), instance, false)).rejects.toThrow(
       "persistent BILLING_DB",
     );
@@ -99,7 +120,7 @@ describe("persistent scheduled billing", () => {
   });
 
   it("reports failed cancellations so the scheduled invocation fails and can retry", async () => {
-    const instance = fixture();
+    const instance = await fixture();
     const { adapter } = await instance.auth.$context;
     const now = new Date();
     await adapter.create({
