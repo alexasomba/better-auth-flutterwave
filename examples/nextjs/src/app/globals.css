@@ -1,0 +1,18 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  margin: 4rem auto;
+  max-width: 42rem;
+  padding-inline: 1.5rem;
+}
+
+button {
+  padding: 0.45rem 0.75rem;
+}
+
+li {
+  margin-block: 0.5rem;
+}

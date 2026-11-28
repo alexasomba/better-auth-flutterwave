@@ -1,0 +1,32 @@
+{
+  "name": "nextjs-better-auth-flutterwave",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc6 --noEmit",
+    "build:worker": "opennextjs-cloudflare build",
+    "preview:worker": "opennextjs-cloudflare preview",
+    "wrangler:dry-run": "wrangler deploy --dry-run"
+  },
+  "dependencies": {
+    "@opennextjs/cloudflare": "catalog:",
+    "better-auth": "catalog:",
+    "better-auth-flutterwave": "workspace:*",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "typescript": "catalog:typescript-next",
+    "wrangler": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.22.2"
+  }
+}

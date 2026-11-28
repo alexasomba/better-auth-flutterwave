@@ -8,6 +8,7 @@ catalog:
   "@better-fetch/fetch": "^1.3.3"
   "@cloudflare/vite-plugin": "^1.70.2"
   "@cloudflare/workers-types": "^5.20261127.1"
+  "@opennextjs/cloudflare": "^1.20.19"
   "@phosphor-icons/react": "^2.1.10"
   "@playwright/test": "^1.65.1"
   "@tailwindcss/vite": "^4.3.5"
@@ -30,11 +31,13 @@ catalog:
   "better-auth": "1.7.28"
   "class-variance-authority": "^0.7.1"
   "clsx": "^2.1.1"
+  "hono": "^4.13.23"
   "jsdom": "^31.0.1"
   # Better Auth 1.4 and 1.5 import migration constants that Kysely 0.29 moved.
   "kysely": "0.28.20"
   "kysely-d1": "0.4.0"
   "miniflare": "5.20261123.1-beta"
+  "next": "16.4.6"
   "publint": "^0.3.25"
   "react": "^19.3.1"
   "react-dom": "^19.3.1"
@@ -53,6 +56,8 @@ catalog:
 catalogs:
   demo-lint:
     # TanStack Router's ESLint plugin depends on typescript-eslint, which requires TypeScript 6.
+    typescript: "npm:@typescript/typescript6@6.0.2"
+  typescript-next:
     typescript: "npm:@typescript/typescript6@6.0.2"
 
 # Only reviewed native install scripts may run. Unlisted dependency scripts fail closed.

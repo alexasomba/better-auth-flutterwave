@@ -15,7 +15,8 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
 const root = realpathSync(fileURLToPath(new URL("..", import.meta.url)));
-const usage = "Usage: pnpm starter:export tanstack <destination> [--tarball <path>]";
+const templates = ["tanstack", "nextjs", "hono"];
+const usage = "Usage: pnpm starter:export <tanstack|nextjs|hono> <destination> [--tarball <path>]";
 const dependencyGroups = [
   "dependencies",
   "devDependencies",
@@ -140,8 +141,10 @@ function exportStarter(demo, destination, tarball) {
     writeJson(join(staging, "pnpm-workspace.yaml"), config);
 
     const tsconfig = readJson(join(staging, "tsconfig.json"));
-    delete tsconfig.compilerOptions.paths[library.name];
-    delete tsconfig.compilerOptions.paths[`${library.name}/client`];
+    if (tsconfig.compilerOptions.paths) {
+      delete tsconfig.compilerOptions.paths[library.name];
+      delete tsconfig.compilerOptions.paths[`${library.name}/client`];
+    }
     writeJson(join(staging, "tsconfig.json"), tsconfig);
 
     const wrangler = join(staging, "wrangler.jsonc");
@@ -182,7 +185,7 @@ try {
     allowPositionals: true,
   });
   const [demo, path] = positionals;
-  if (positionals.length !== 2 || demo !== "tanstack" || path === "") {
+  if (positionals.length !== 2 || !templates.includes(demo) || path === "") {
     throw new Error(usage);
   }
 

@@ -90,16 +90,20 @@ hash secreto del webhook. Las entregas v3 antiguas usan `verif-hash`. Mantén lo
 idempotentes y conserva la restricción de unicidad del evento al migrar. Ante un evento v4
 verificado, consulta el cargo y compáralo con el pedido pendiente antes de procesarlo.
 
-## Demo de TanStack Start
+## Ejemplos
 
-Ejecuta el [ejemplo de TanStack Start](examples/tanstack/README.es-ES.md) para probar el inicio de
-sesión, los pagos de organización, las suscripciones y la facturación persistente con D1.
+Prueba la autenticación y la facturación con Flutterwave en [TanStack Start](examples/tanstack/README.es-ES.md),
+[Next.js](examples/nextjs/README.md) o [Hono](examples/hono/README.md).
 
-Descarga `tanstack-starter.tar.gz` de una [versión en GitHub](https://github.com/alexasomba/better-auth-flutterwave/releases)
-para empezar fuera de este workspace. Extrae el archivo y sigue el README incluido.
+```sh
+npm create better-auth-flutterwave@latest mi-app -- --template nextjs
+```
 
-Para exportar la plantilla en local, ejecuta este comando desde la raíz del repositorio con un
-destino nuevo:
+Puedes elegir `tanstack`, `nextjs` o `hono`. TanStack Start es la opción predeterminada. El
+creador estará disponible en npm tras su primera publicación. Las [versiones de GitHub](https://github.com/alexasomba/better-auth-flutterwave/releases)
+también incluyen archivos de las plantillas.
+
+Para exportar desde el repositorio tras instalar sus dependencias:
 
 ```sh
 pnpm starter:export tanstack ./flutterwave-starter

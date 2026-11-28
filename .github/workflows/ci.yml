@@ -112,17 +112,45 @@ jobs:
           pnpm --dir examples/tanstack run build:billing
           pnpm --dir examples/tanstack run wrangler:dry-run
 
-      - name: Validate standalone TanStack starter
+      - name: Validate Next.js and Hono workspace examples
+        if: matrix.node == '22'
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          pnpm --dir examples/nextjs run typecheck
+          pnpm --dir examples/nextjs run build
+          pnpm --dir examples/hono run typecheck
+          pnpm --dir examples/hono run test
+          pnpm --dir examples/hono run build
+
+      - name: Validate the packed creator and standalone starters
         if: matrix.node == '22'
         env:
           PACKAGE_TARBALL: ${{ steps.pack.outputs.tarball }}
+          NEXT_TELEMETRY_DISABLED: "1"
           WRANGLER_SEND_METRICS: "false"
         shell: bash
         run: |
-          STARTER="$RUNNER_TEMP/tanstack-starter"
-          pnpm starter:export tanstack "$STARTER" --tarball "$PACKAGE_TARBALL"
-          cd "$STARTER"
-          pnpm install --strict-peer-dependencies
+          ARCHIVES="$RUNNER_TEMP/starter-archives"
+          SOURCE="$RUNNER_TEMP/starter-sources"
+          mkdir -p "$ARCHIVES" "$SOURCE"
+          for TEMPLATE in tanstack nextjs hono; do
+            STARTER="$TEMPLATE-starter"
+            pnpm starter:export "$TEMPLATE" "$SOURCE/$STARTER" --tarball "$PACKAGE_TARBALL"
+            pnpm --dir "$SOURCE/$STARTER" install --lockfile-only --strict-peer-dependencies
+            tar -czf "$ARCHIVES/$STARTER.tar.gz" -C "$SOURCE" "$STARTER"
+          done
+
+          CREATOR="$(node scripts/pack-creator.mjs "$ARCHIVES" "$RUNNER_TEMP/npm-creator")"
+          cd "$RUNNER_TEMP"
+          for TEMPLATE in tanstack nextjs hono; do
+            APP="$RUNNER_TEMP/generated-$TEMPLATE"
+            npm exec --yes --package="file:$CREATOR" -- create-better-auth-flutterwave "$APP" --template "$TEMPLATE"
+            pnpm --dir "$APP" install --frozen-lockfile --strict-peer-dependencies
+          done
+
+          cd "$RUNNER_TEMP/generated-tanstack"
           pnpm exec tsc6 --noEmit
           pnpm run check:ci
           pnpm run test
@@ -131,3 +159,14 @@ jobs:
           pnpm run wrangler:dry-run
           pnpm run build:billing
           pnpm run wrangler:dry-run
+
+          cd "$RUNNER_TEMP/generated-nextjs"
+          pnpm run typecheck
+          pnpm run build
+          pnpm run build:worker
+          pnpm run wrangler:dry-run
+
+          cd "$RUNNER_TEMP/generated-hono"
+          pnpm run typecheck
+          pnpm run test
+          pnpm run build

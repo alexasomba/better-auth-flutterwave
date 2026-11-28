@@ -93,16 +93,20 @@ idempotents et préservez la contrainte d'unicité des événements lors des mig
 événement v4 vérifié, récupérez le paiement et vérifiez sa correspondance avec la commande
 en attente avant de la traiter.
 
-## Démo TanStack Start
+## Exemples
 
-Lancez [l'exemple TanStack Start](examples/tanstack/README.fr-FR.md) pour tester la connexion,
-les paiements d'organisation, les abonnements et la facturation persistante sur D1.
+Testez l’authentification et la facturation Flutterwave avec [TanStack Start](examples/tanstack/README.fr-FR.md),
+[Next.js](examples/nextjs/README.md) ou [Hono](examples/hono/README.md).
 
-Téléchargez `tanstack-starter.tar.gz` depuis une [version sur GitHub](https://github.com/alexasomba/better-auth-flutterwave/releases)
-pour démarrer hors de cet espace de travail. Extrayez l’archive et suivez le README inclus.
+```sh
+npm create better-auth-flutterwave@latest mon-app -- --template nextjs
+```
 
-Pour exporter le modèle localement, exécutez cette commande depuis la racine du dépôt avec une
-nouvelle destination :
+Choisissez `tanstack`, `nextjs` ou `hono`. TanStack Start est le choix par défaut. Le
+générateur sera disponible sur npm après sa première publication. Des archives de modèles
+sont aussi incluses dans les [versions GitHub](https://github.com/alexasomba/better-auth-flutterwave/releases).
+
+Pour exporter directement depuis le dépôt après avoir installé ses dépendances :
 
 ```sh
 pnpm starter:export tanstack ./flutterwave-starter

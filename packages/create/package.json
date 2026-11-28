@@ -1,0 +1,28 @@
+{
+  "name": "create-better-auth-flutterwave",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Create a Better Auth Flutterwave demo project.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alexasomba/better-auth-flutterwave.git",
+    "directory": "packages/create"
+  },
+  "bin": {
+    "create-better-auth-flutterwave": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "tanstack-starter.tar.gz",
+    "nextjs-starter.tar.gz",
+    "hono-starter.tar.gz"
+  ],
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.22.2"
+  }
+}

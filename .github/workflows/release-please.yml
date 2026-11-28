@@ -153,20 +153,14 @@ jobs:
         if: ${{ env.release_tag != '' && steps.npmjs.outputs.exists != 'true' }}
         run: npm publish "${{ steps.pack.outputs.tarball }}" --access public --provenance --tag latest
 
-      - name: Attach standalone TanStack starter to GitHub Release
+      - name: Attach standalone starters to GitHub Release
         if: ${{ env.release_tag != '' && hashFiles('scripts/export-starter.mjs') != '' }}
+        id: starters
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           PACKAGE_NAME: ${{ steps.pack.outputs.package_name }}
         run: |
-          ASSET=tanstack-starter.tar.gz
-          ASSET_EXISTS="$(gh release view "$release_tag" --json assets --jq 'any(.assets[]; .name == "tanstack-starter.tar.gz")')"
-          if [[ "$ASSET_EXISTS" == true ]]; then
-            echo "$ASSET already exists on $release_tag"
-            exit 0
-          fi
-
           SPEC="$PACKAGE_NAME@$release_version"
           for attempt in {1..12}; do
             if [[ "$(npm view "$SPEC" version --registry https://registry.npmjs.org --fetch-retries=0 --fetch-timeout=10000 2>/dev/null)" == "$release_version" ]]; then
@@ -179,8 +173,54 @@ jobs:
             sleep 5
           done
 
-          STARTER="$RUNNER_TEMP/tanstack-starter"
-          pnpm starter:export tanstack "$STARTER"
-          pnpm --dir "$STARTER" install --lockfile-only --strict-peer-dependencies
-          tar -czf "$RUNNER_TEMP/$ASSET" -C "$RUNNER_TEMP" "$(basename "$STARTER")"
-          gh release upload "$release_tag" "$RUNNER_TEMP/$ASSET"
+          ARCHIVES="$RUNNER_TEMP/starter-archives"
+          SOURCE="$RUNNER_TEMP/starter-sources"
+          mkdir -p "$ARCHIVES" "$SOURCE"
+          TEMPLATES=(tanstack)
+          if [[ -f scripts/pack-creator.mjs ]]; then
+            TEMPLATES+=(nextjs hono)
+          fi
+
+          for TEMPLATE in "${TEMPLATES[@]}"; do
+            STARTER="$TEMPLATE-starter"
+            ASSET="$STARTER.tar.gz"
+            ASSET_EXISTS="$(gh release view "$release_tag" --json assets --jq "any(.assets[]; .name == \"$ASSET\")")"
+            if [[ "$ASSET_EXISTS" == true ]]; then
+              gh release download "$release_tag" --pattern "$ASSET" --dir "$ARCHIVES"
+            else
+              pnpm starter:export "$TEMPLATE" "$SOURCE/$STARTER"
+              pnpm --dir "$SOURCE/$STARTER" install --lockfile-only --strict-peer-dependencies
+              tar -czf "$ARCHIVES/$ASSET" -C "$SOURCE" "$STARTER"
+              gh release upload "$release_tag" "$ARCHIVES/$ASSET"
+            fi
+          done
+          echo "archives=$ARCHIVES" >> "$GITHUB_OUTPUT"
+
+      - name: Attach the npm creator to GitHub Release
+        if: ${{ env.release_tag != '' && hashFiles('scripts/pack-creator.mjs') != '' }}
+        id: creator
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STARTER_ARCHIVES: ${{ steps.starters.outputs.archives }}
+        run: |
+          TARBALL="$(node scripts/pack-creator.mjs "$STARTER_ARCHIVES" "$RUNNER_TEMP/npm-creator")"
+          ASSET="$(basename "$TARBALL")"
+          ASSET_EXISTS="$(gh release view "$release_tag" --json assets --jq "any(.assets[]; .name == \"$ASSET\")")"
+          if [[ "$ASSET_EXISTS" == true ]]; then
+            echo "$ASSET already exists on $release_tag"
+          else
+            gh release upload "$release_tag" "$TARBALL"
+          fi
+          echo "tarball=$TARBALL" >> "$GITHUB_OUTPUT"
+
+      - name: Publish the creator to npmjs with trusted publishing
+        if: ${{ steps.creator.outputs.tarball != '' && vars.NPM_CREATOR_TRUSTED_PUBLISHING == 'true' }}
+        shell: bash
+        env:
+          CREATOR_TARBALL: ${{ steps.creator.outputs.tarball }}
+        run: |
+          NAME="$(node -p 'require("./packages/create/package.json").name')"
+          if ! npm view "$NAME@$release_version" version --registry https://registry.npmjs.org > /dev/null 2>&1; then
+            npm publish "$CREATOR_TARBALL" --access public --provenance --tag latest
+          fi
