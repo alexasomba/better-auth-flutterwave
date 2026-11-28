@@ -2,6 +2,13 @@
 
 All notable changes to `better-auth-flutterwave` will be documented in this file.
 
+## [1.0.2](https://github.com/alexasomba/better-auth-flutterwave/compare/v1.0.1...v1.0.2) (2026-11-28)
+
+
+### Documentation
+
+* **skills:** add Flutterwave guides for Hono and Next.js ([#77](https://github.com/alexasomba/better-auth-flutterwave/issues/77)) ([2c0da54](https://github.com/alexasomba/better-auth-flutterwave/commit/2c0da5497b8733e45dea4f67be494ce20448512d))
+
 ## [1.0.1](https://github.com/alexasomba/better-auth-flutterwave/compare/v1.0.0...v1.0.1) (2026-11-28)
 
 
