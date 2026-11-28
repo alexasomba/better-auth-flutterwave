@@ -18,7 +18,7 @@ import { createCheckoutMetadata, stringifyFlutterwaveMetadata } from "./metadata
 import { authorizeBillingReference, resolveBillingReferenceId } from "./reference-access.ts";
 import { getWebhookHeaders, getWebhookRequest } from "./route-modules/webhook.ts";
 import {
-  FLUTTERWAVE_ERROR_CODES,
+  FLUTTERWAVE_ERROR_MESSAGES,
   hmacSha256Base64,
   timingSafeEqualString,
 } from "./route-modules/shared.ts";
@@ -38,8 +38,6 @@ import {
   getPlans,
   normalizeSubscriptionGroup,
 } from "./utils.ts";
-
-export { FLUTTERWAVE_ERROR_CODES };
 
 const subaccountSchema = z.object({
   id: z.string().min(1),
@@ -214,7 +212,10 @@ export const initializeTransaction = <P extends string>(options: AnyFlutterwaveO
         ctx.body.plan &&
         user.emailVerified !== true
       ) {
-        throw new APIError("BAD_REQUEST", FLUTTERWAVE_ERROR_CODES.EMAIL_VERIFICATION_REQUIRED);
+        throw new APIError("BAD_REQUEST", {
+          code: "EMAIL_VERIFICATION_REQUIRED",
+          message: FLUTTERWAVE_ERROR_MESSAGES.EMAIL_VERIFICATION_REQUIRED,
+        });
       }
 
       const billingEmail = await resolveBillingEmail(ctx, options, referenceId, user);

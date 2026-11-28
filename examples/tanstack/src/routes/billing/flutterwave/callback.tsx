@@ -6,11 +6,16 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { createSeoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/billing/flutterwave/callback")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    txRef: typeof search.tx_ref === "string" ? search.tx_ref : undefined,
-    transactionId:
-      typeof search.transaction_id === "string" ? Number(search.transaction_id) : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>) => {
+    const id = search.transaction_id;
+    const transactionId = typeof id === "number" || typeof id === "string" ? Number(id) : 0;
+    return {
+      txRef:
+        typeof search.tx_ref === "string" && search.tx_ref.length > 0 ? search.tx_ref : undefined,
+      transactionId:
+        Number.isSafeInteger(transactionId) && transactionId > 0 ? transactionId : undefined,
+    };
+  },
   head: () =>
     createSeoHead({
       title: "Flutterwave Checkout Callback",
@@ -25,12 +30,13 @@ export function CallbackPage() {
   const router = useRouter();
   const verify = useServerFn(verifyFlutterwaveCallbackServerFn);
   const input = Route.useSearch();
+  const hasTransaction = input.txRef !== undefined || input.transactionId !== undefined;
   const started = useRef(false);
   const [status, setStatus] = useState<"verifying" | "success" | "error">("verifying");
   const [message, setMessage] = useState("Confirming transaction details with Flutterwave…");
 
   useEffect(() => {
-    if (started.current || (input.txRef === undefined && input.transactionId === undefined)) return;
+    if (started.current || !hasTransaction) return;
     started.current = true;
     void verify({ data: input })
       .then((result) => {
@@ -43,21 +49,25 @@ export function CallbackPage() {
         setStatus("error");
         setMessage(error instanceof Error ? error.message : "Payment verification failed");
       });
-  }, [input, router, verify]);
+  }, [hasTransaction, input, router, verify]);
 
   return (
     <div className="flex min-h-[50vh] items-center justify-center">
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle>
-            {status === "verifying"
-              ? "Verifying payment"
-              : status === "success"
-                ? "Payment verified"
-                : "Verification failed"}
+            {!hasTransaction
+              ? "Missing payment details"
+              : status === "verifying"
+                ? "Verifying payment"
+                : status === "success"
+                  ? "Payment verified"
+                  : "Verification failed"}
           </CardTitle>
         </CardHeader>
-        <CardContent>{message}</CardContent>
+        <CardContent>
+          {hasTransaction ? message : "No Flutterwave transaction ID or reference was provided."}
+        </CardContent>
       </Card>
     </div>
   );

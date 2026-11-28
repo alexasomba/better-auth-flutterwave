@@ -1,4 +1,4 @@
-import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { createFileRoute, useHydrated, useRouter } from "@tanstack/react-router";
 import {
   Fingerprint,
   GithubLogo,
@@ -37,6 +37,7 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const router = useRouter();
+  const hydrated = useHydrated();
   const { data: sessionData, error: sessionError } = authClient.useSession();
   const [isAuthActionInProgress, setIsAuthActionInProgress] = useState(false);
 
@@ -184,7 +185,7 @@ function Home() {
                 void handleAnonymousLogin();
               }}
               className="w-full h-11 text-sm font-semibold gap-2 shadow-lg shadow-primary/20 group"
-              disabled={isAuthActionInProgress}
+              disabled={!hydrated || isAuthActionInProgress}
             >
               {isAuthActionInProgress ? (
                 "Logging In..."

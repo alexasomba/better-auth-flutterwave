@@ -1,17 +1,21 @@
 ---
 name: flutterwave-catalog-limits
-description: Configure Flutterwave payment plans and local products, limits, seats, and inventory.
+description: Configure Flutterwave payment plans, local products, subscription seats, and entitlement limits.
 metadata:
   library: "better-auth-flutterwave"
-  version: "0.4.3" # x-release-please-version
-compatibility: "Node.js >=22; better-auth ^1.6; flutterwave-node-v3 1.4.x"
+  library_version: "0.4.3" # x-release-please-version
+compatibility: "Node.js >=22 and Better Auth >=1.4.22 <2"
 ---
 
 # Flutterwave catalog and limits
 
-Use numeric `paymentPlanId` for Flutterwave-native recurring plans. Omit it for locally renewed
-plans using local products, seats, groups, and limits.
+Choose a server-configured plan or product for fixed-price checkout. A plan's base price includes
+the first seat and each additional seat adds `seatAmount`. A product's price is multiplied by
+`quantity`. The server uses the configured price and currency when a catalog item is supplied.
 
-Products and inventory are local records because Flutterwave does not provide a matching remote
-product catalog. Only Flutterwave payment plans and subscriptions may be synchronized. Catalog
-sync and renewal operations remain trusted-server APIs.
+A numeric `paymentPlanId` selects provider-managed recurring billing. Plans without it use local
+renewals. Use local product records for products and inventory. `syncFlutterwavePlans` synchronizes
+provider payment plans from an authorized server, while products remain application-owned.
+
+Call `checkSeatLimit` or `checkTeamLimit` from the relevant membership or team mutation. Use
+`getOrganizationEntitlements` for read-only entitlement decisions scoped to the organization.

@@ -75,34 +75,32 @@
     "lint": "vp lint src",
     "lint:package": "publint run --strict",
     "lint:types": "node scripts/lint-types-packed.mjs",
+    "creator:pack": "node scripts/pack-creator.mjs",
+    "starter:export": "node scripts/export-starter.mjs",
     "prepublishOnly": "vp check && vp test run && vp pack && pnpm run lint:package && pnpm run lint:types",
-    "typecheck": "tsc6 -p tsconfig.json --noEmit",
-    "skills:install": "skills-npm --cwd examples/tanstack --yes --force",
-    "skills:dry-run": "skills-npm --cwd examples/tanstack --dry-run --yes --agents universal --force"
+    "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "better-call": "catalog:",
+    "@better-fetch/fetch": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "catalog:",
-    "@better-fetch/fetch": "catalog:",
     "@tanstack/intent": "catalog:",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "better-auth": "catalog:",
     "publint": "catalog:",
-    "skills-npm": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:",
     "vitest": "catalog:"
   },
   "peerDependencies": {
-    "better-auth": "catalog:"
+    "better-auth": ">=1.4.22 <2"
   },
   "engines": {
     "node": ">=22.0.0"
   },
-  "packageManager": "pnpm@12.11.2"
+  "packageManager": "pnpm@12.23.0"
 }

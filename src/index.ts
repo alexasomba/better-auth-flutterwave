@@ -12,8 +12,8 @@ import {
   restoreSubscription,
   upgradeSubscription,
   verifyTransaction,
-  FLUTTERWAVE_ERROR_CODES,
 } from "./routes.ts";
+import { FLUTTERWAVE_ERROR_MESSAGES } from "./route-modules/shared.ts";
 import { getSchema } from "./schema.ts";
 import { PACKAGE_VERSION } from "./version.ts";
 import type { AnyFlutterwaveOptions, FlutterwaveClientLike, FlutterwaveOptions } from "./types.ts";
@@ -66,13 +66,8 @@ declare module "better-auth" {
   }
 }
 
-const INTERNAL_ERROR_CODES = defineErrorCodes(
-  Object.fromEntries(
-    Object.entries(FLUTTERWAVE_ERROR_CODES).map(([key, value]) => [
-      key,
-      typeof value === "string" ? value : value.message,
-    ]),
-  ),
+const INTERNAL_ERROR_CODES: NonNullable<BetterAuthPlugin["$ERROR_CODES"]> = defineErrorCodes(
+  FLUTTERWAVE_ERROR_MESSAGES,
 );
 
 // Keep this as a type alias so Better Auth can infer the concrete endpoint keys
@@ -153,7 +148,10 @@ export const flutterwave = <
     },
     schema: getSchema(routeOptions),
     init: (ctx) => {
-      if (options.organization?.enabled === true && !ctx.hasPlugin("organization")) {
+      if (
+        options.organization?.enabled === true &&
+        ctx.options.plugins?.some((plugin) => plugin.id === "organization") !== true
+      ) {
         ctx.logger.error(
           "Flutterwave organization billing requires the Better Auth organization plugin.",
         );

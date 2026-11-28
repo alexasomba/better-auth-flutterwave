@@ -9,3 +9,27 @@ updates:
       - "alexasomba"
     labels:
       - "dependencies"
+    groups:
+      cloudflare:
+        patterns:
+          - "@cloudflare/*"
+          - "miniflare"
+          - "wrangler"
+      tanstack:
+        patterns:
+          - "@tanstack/*"
+      vite-toolchain:
+        patterns:
+          - "@vitejs/*"
+          - "@vitest/*"
+          - "@voidzero-dev/*"
+          - "typescript"
+          - "vite"
+          - "vite-plus"
+          - "vitest"
+      react:
+        patterns:
+          - "@types/react"
+          - "@types/react-dom"
+          - "react"
+          - "react-dom"

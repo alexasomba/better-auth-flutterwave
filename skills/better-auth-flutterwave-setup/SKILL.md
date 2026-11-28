@@ -1,23 +1,22 @@
 ---
 name: better-auth-flutterwave-setup
-description: Set up better-auth-flutterwave with Better Auth and Flutterwave v3.
+description: Configure the Better Auth Flutterwave server plugin, browser client, credentials, and initial database schema.
 metadata:
   library: "better-auth-flutterwave"
-  version: "0.4.3" # x-release-please-version
-compatibility: "Node.js >=22; better-auth ^1.6; flutterwave-node-v3 1.4.x"
+  library_version: "0.4.3" # x-release-please-version
+compatibility: "Node.js >=22 and Better Auth >=1.4.22 <2"
 ---
 
 # Better Auth Flutterwave setup
 
-Install `better-auth`, `better-auth-flutterwave`, and `flutterwave-node-v3`.
+1. Install `better-auth` and `better-auth-flutterwave`. The default provider transport uses built-in fetch.
+2. Add `flutterwave({ publicKey, secretKey, secretHash })` to the server's Better Auth plugins.
+   Read credentials from server configuration and use the dashboard webhook secret hash for `secretHash`.
+3. Register `flutterwaveClient()` from `better-auth-flutterwave/client` in the application auth client.
+   Mount the Better Auth handler under the same base path used by the client.
+4. Generate and apply the plugin schema using the CLI for the installed Better Auth version and
+   the application's database migration workflow. Confirm the auth handler and a signed-in catalog
+   request work before starting provider checkout.
 
-Configure `publicKey`, `secretKey`, and the separately managed webhook `secretHash`. The optional
-`flutterwaveClient` and `fetch` options support dependency injection. Register `flutterwaveClient`
-from the package’s `/client` export in the browser.
-
-Run `npx @better-auth/cli generate` after enabling the plugin and apply the generated migration
-with the application's database workflow. Never add Flutterwave customer fields to a user or
-organization: billing ownership is local and Flutterwave billing identity is an email.
-
-The upstream SDK is untyped CommonJS, performs always-on telemetry, and may use an OS temporary
-file. The plugin’s validated adapter uses Promise APIs only.
+Inject `fetch` or `flutterwaveClient` for a custom provider transport. Billing belongs to a local
+user or organization; the server resolves the provider billing email from that authorized reference.

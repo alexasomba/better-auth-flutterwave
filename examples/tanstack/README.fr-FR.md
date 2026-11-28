@@ -6,24 +6,22 @@ Cette application illustre les sessions Better Auth, l’autorisation des organi
 Standard Checkout, les transactions vérifiées, les abonnements natifs et locaux, un catalogue local de produits,
 l’annulation/restauration d’abonnement, l’historique des transactions et les opérations serveur de confiance.
 
-## Environnement
+## Exécution locale
 
-```env
-FLUTTERWAVE_PUBLIC_KEY=FLWPUBK_TEST-...
-FLUTTERWAVE_SECRET_KEY=FLWSECK_TEST-...
-FLUTTERWAVE_SECRET_HASH=your-dashboard-webhook-secret-hash
-BETTER_AUTH_SECRET=...
-BETTER_AUTH_URL=http://localhost:3000
+Utilisez Node 22.23.5 (minimum 22.22.2) et pnpm 12.23.0. Si vous avez cloné le dépôt du plugin,
+exécutez d’abord `vp install` et `vp pack` depuis sa racine.
+
+Depuis le dossier de la démo ou du modèle extrait, copiez `.dev.vars.example` dans le fichier
+`.dev.vars`, ignoré par Git. Configurez un secret Better Auth local et vos identifiants de test
+Flutterwave pour le paiement.
+
+```sh
+cp .dev.vars.example .dev.vars
+pnpm install
+pnpm run dev
 ```
 
-Utilisez Node 22.23.3 (minimum 22.22.2) et pnpm 12.11.2. Vite+ gère le runtime épinglé et l’exécutable pnpm natif. Le formatage et le lint utilisent `vp fmt` et `vp lint`, y compris les règles TanStack Query et Router.
-
-Installez et lancez depuis la racine du dépôt :
-
-```bash
-vp install
-vp dev
-```
+Ouvrez [http://localhost:3000](http://localhost:3000).
 
 ## Parcours présenté
 
@@ -37,9 +35,9 @@ vp dev
 6. L’annulation/restauration des abonnements et les listes de transactions lisent les
    enregistrements à espace de noms fournisseur. La démo par défaut les conserve en mémoire et les perd au redémarrage de l’isolate Worker.
 
-Un plan natif se configure avec un `paymentPlanId` numérique et démarre via un checkout par carte. Un plan local
-omet cet ID et présente des essais, périodes, sièges, limites et renouvellements orchestrés localement.
-renewals.
+Pour activer la facturation native du plan Pro, définissez `FLUTTERWAVE_PRO_PAYMENT_PLAN_ID`
+sur un identifiant numérique positif provenant du même compte de test Flutterwave. Par défaut,
+le catalogue utilise la facturation locale avec des tarifs par siège pour les plans Team et Business.
 
 Les produits et l’inventaire de cet exemple sont locaux. Flutterwave ne fournit pas le catalogue de produits distant
 utilisé par l’application.
@@ -57,9 +55,9 @@ Pour D1 local, utilisez l’ID de base de données factice fourni et des identif
 fichier `.dev.vars` ignoré par Git :
 
 ```bash
-vp run db:billing:check
-vp run db:billing:migrate:local
-vp run dev:billing
+pnpm run db:billing:check
+pnpm run db:billing:migrate:local
+pnpm run dev:billing
 ```
 
 Vous pouvez déclencher la planification localement avec :
@@ -82,10 +80,10 @@ La migration incluse provient des schémas Better Auth et bibliothèque install�
 une base SQLite locale vide et des clés factices. Régénérez-la avant le premier déploiement si ces schémas changent :
 
 ```bash
-vp run db:billing:generate
-vp run db:billing:check
-vp run build:billing
-vp run wrangler:dry-run
+pnpm run db:billing:generate
+pnpm run db:billing:check
+pnpm run build:billing
+pnpm run wrangler:dry-run
 ```
 
 Après le déploiement d’une base de données, créez une migration incrémentale vérifiée pour les changements ultérieurs du
@@ -105,9 +103,9 @@ vérifier cette contrainte dans leur base avant d’activer les livraisons webho
 ## Validation
 
 ```bash
-vp check
-vp test
-vp run build
+pnpm run check:ci
+pnpm run test
+pnpm run build
 ```
 
 Les tests Flutterwave en direct sur le bac à sable sont facultatifs et nécessitent des identifiants de bac à sable.

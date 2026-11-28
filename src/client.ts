@@ -1,4 +1,4 @@
-import type { BetterFetch, BetterFetchOption, BetterFetchResponse } from "@better-fetch/fetch";
+import type { BetterFetchOption, BetterFetchResponse } from "@better-fetch/fetch";
 import type { BetterAuthClientPlugin } from "better-auth/client";
 import type {
   FlutterwaveInitializeResult,
@@ -88,11 +88,14 @@ declare module "better-auth/client" {
 
 type FlutterwaveClientPluginInstance = Omit<
   BetterAuthClientPlugin,
-  "id" | "$InferServerPlugin" | "getActions"
+  "id" | "version" | "$InferServerPlugin" | "getActions"
 > & {
   id: "flutterwave-client";
+  version: typeof PACKAGE_VERSION;
   $InferServerPlugin: ReturnType<typeof flutterwaveServer>;
-  getActions: ($fetch: BetterFetch) => FlutterwaveClientActions;
+  getActions: (
+    $fetch: Parameters<NonNullable<BetterAuthClientPlugin["getActions"]>>[0],
+  ) => FlutterwaveClientActions;
 };
 
 export const flutterwaveClient = (_options?: {

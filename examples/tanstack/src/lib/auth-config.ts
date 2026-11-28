@@ -4,7 +4,6 @@ import { anonymous, organization, admin } from "better-auth/plugins";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
 import {
   flutterwave,
-  type Subscription,
   type FlutterwavePlan,
   type FlutterwaveProduct,
   type FlutterwaveOptions,
@@ -18,6 +17,7 @@ export interface ExampleAuthConfiguration {
   FLUTTERWAVE_PUBLIC_KEY?: string;
   FLUTTERWAVE_SECRET_KEY?: string;
   FLUTTERWAVE_SECRET_HASH?: string;
+  FLUTTERWAVE_PRO_PAYMENT_PLAN_ID?: string;
 }
 
 export function createExampleAuthOptions(
@@ -43,20 +43,13 @@ export function createExampleAuthOptions(
     secretHash !== undefined &&
     secretHash !== "";
 
+  const proPaymentPlanId = Number(configuration.FLUTTERWAVE_PRO_PAYMENT_PLAN_ID);
   const subscriptionPlans: FlutterwavePlan[] = [
     {
       name: "starter",
       amount: 5000,
       currency: "NGN",
       interval: "monthly",
-      paymentPlanId: 12_345,
-      freeTrial: {
-        days: 7,
-        onTrialStart: async (subscription: Subscription) => {
-          await Promise.resolve();
-          console.log(`⏰ 7-day trial started for ${subscription.referenceId}`);
-        },
-      },
       description: "Perfect for testing the waters",
       features: ["Basic analytics", "Up to 5 projects", "Community support"],
     },
@@ -65,7 +58,10 @@ export function createExampleAuthOptions(
       amount: 10000,
       currency: "NGN",
       interval: "monthly",
-      paymentPlanId: 67_890,
+      paymentPlanId:
+        Number.isSafeInteger(proPaymentPlanId) && proPaymentPlanId > 0
+          ? proPaymentPlanId
+          : undefined,
       description: "For serious professionals. Supports scheduled changes.",
       features: ["Advanced analytics", "Unlimited projects", "Priority support", "Custom domain"],
     },
@@ -84,13 +80,6 @@ export function createExampleAuthOptions(
       currency: "NGN",
       interval: "monthly",
       seatAmount: 10000,
-      freeTrial: {
-        days: 7,
-        onTrialStart: async (subscription: Subscription) => {
-          await Promise.resolve();
-          console.log(`⏰ 7-day trial started for ${subscription.referenceId}`);
-        },
-      },
       description: "Best for established businesses (Seat-based)",
       features: ["Everything in Pro", "Team collaboration", "Audit logs", "SSO"],
     },

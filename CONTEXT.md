@@ -48,6 +48,4 @@ they change entitlements.
 
 ## Flutterwave adapter
 
-The typed, Zod-validated boundary around the untyped CommonJS `flutterwave-node-v3` SDK and the
-narrow direct HTTP client used for unsupported operations such as Flutterwave Standard checkout.
-Only Promise APIs are used.
+The typed HTTP client validates Flutterwave responses with Zod before billing operations use them.

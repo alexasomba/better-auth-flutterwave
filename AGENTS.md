@@ -38,11 +38,11 @@ No local vendoring. Use `opensrc path <package>` + `rg`/`sed`.
 - Read: `cat $(opensrc path <package>)/path/to/file`
 - Other registries: `find $(opensrc path pypi:requests) -name "*.py"`
 
-> **Note:** For deep technical details, refer to [README.md](file:///Users/alexasomba/Documents/GitHub/alexasomba/better-auth-flutterwave/README.md).
+> **Note:** For deep technical details, refer to [README.md](README.md).
 
 ## Project Identity
 
-A TypeScript library providing **Flutterwave** integration for **Better Auth**. Supports native/local subscriptions, one-time payments, organization billing, and secure webhooks with automated limit enforcement.
+A TypeScript library providing **Flutterwave** integration for **Better Auth**. Supports native/local subscriptions, one-time payments, organization billing, and secure webhooks and server-side entitlement checks.
 
 ## Research Sources
 
@@ -54,7 +54,7 @@ For best practices and reference implementations, research:
 ## Tech Stack
 
 - **Core**: TypeScript, pnpm, tsdown, vitest, Oxlint
-- **Dependencies**: `better-auth`, `better-call`, `zod`; use Node's built-in `fetch` for Flutterwave v3 requests
+- **Dependencies**: `better-auth` and `zod`. Flutterwave v3 uses built-in `fetch`.
 
 ## Project Map
 
@@ -63,18 +63,18 @@ For best practices and reference implementations, research:
   - `client.ts`: Client plugin entry
   - `routes.ts`: API implementations
   - `schema.ts`: DB extensions
-  - `middleware.ts`, `limits.ts`, `utils.ts`: Core helpers
-- `examples/`: Next.js and TanStack Start reference implementations
+  - `reference-access.ts`, `limits.ts`: Billing authorization and entitlement helpers
+- `examples/`: TanStack Start reference implementation
 - `test/`: Unit and integration test suite
 
 ## Key Commands (vp)
 
-| Command              | Action                                                |
-| :------------------- | :---------------------------------------------------- |
-| `vp pack`            | Build the library                                     |
-| `vp test`            | Run tests (`RUN_INTEGRATION_TESTS=1` for integration) |
-| `vp check`           | All-in-one format, lint, and type check               |
-| `vp lint` / `vp fmt` | Lint and format code                                  |
+| Command              | Action                                                   |
+| :------------------- | :------------------------------------------------------- |
+| `vp pack`            | Build the library                                        |
+| `vp test`            | Run tests (`RUN_INTEGRATION_TESTS=true` for integration) |
+| `vp check`           | All-in-one format, lint, and type check                  |
+| `vp lint` / `vp fmt` | Lint and format code                                     |
 
 ## Rules of Engagement
 
@@ -96,8 +96,8 @@ For best practices and reference implementations, research:
   `subaccountId` distinct.
 - Verify status, `txRef`, amount, and currency server-side before fulfillment.
 - Verify `flutterwave-signature` against the exact raw body with HMAC-SHA256 and `secretHash`.
-- Keep the untyped CommonJS `flutterwave-node-v3` SDK behind a validated adapter, use Promise APIs
-  only, and do not leak SDK `any` values into public types.
+- Validate injected Flutterwave client responses at the adapter boundary and keep their untyped
+  values out of public types.
 
 ## 🚨 Session Close Protocol
 

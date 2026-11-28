@@ -6,7 +6,7 @@ const config: UserConfig = defineConfig({
   },
   fmt: {
     // Release Please owns these files and rewrites them at tag creation using its own serializers.
-    ignorePatterns: ["CHANGELOG.md", "_artifacts/skill_tree.yaml", "**/routeTree.gen.ts"],
+    ignorePatterns: ["CHANGELOG.md", "**/routeTree.gen.ts"],
   },
   pack: {
     tsconfig: "./tsconfig.build.json",
@@ -14,15 +14,10 @@ const config: UserConfig = defineConfig({
     format: ["esm"],
     entry: ["./src/index.ts", "./src/client.ts"],
     deps: {
-      // tsdown <0.23 compatibility: resolve external dependency subpaths.
-      // Remove to preserve subpath imports as written (the new default).
-      // https://tsdown.dev/options/dependencies#deps-resolvedepsubpath
-      resolveDepSubpath: true,
       neverBundle: [
         /^better-auth($|\/)/,
         /^better-call($|\/)/,
         /^@better-fetch\/fetch($|\/)/,
-        /^flutterwave-node-v3($|\/)/,
         "kysely",
         "@standard-schema/spec",
         "zod",

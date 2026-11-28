@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { render, screen, waitFor } from "@testing-library/react";
-import { CallbackPage } from "@/routes/billing/flutterwave/callback";
+import { CallbackPage, Route } from "@/routes/billing/flutterwave/callback";
 
 const { navigate, useSearch, verify, serverFn } = vi.hoisted(() => ({
   navigate: vi.fn(),
@@ -16,12 +16,23 @@ vi.mock("@tanstack/react-start", async () => ({
 }));
 vi.mock("@tanstack/react-router", async () => ({
   ...(await vi.importActual<Record<string, unknown>>("@tanstack/react-router")),
-  createFileRoute: () => () => ({ useSearch }),
+  createFileRoute: () => (options: Record<string, unknown>) => ({ options, useSearch }),
   useRouter: () => ({ navigate }),
 }));
 
 describe("Flutterwave callback route", () => {
   afterEach(() => vi.clearAllMocks());
+
+  it("accepts a numeric transaction ID parsed by the router", () => {
+    const validateSearch = Route.options.validateSearch as (search: Record<string, unknown>) => {
+      txRef?: string;
+      transactionId?: number;
+    };
+    expect(validateSearch({ transaction_id: 42, tx_ref: "flw_ref_123" })).toEqual({
+      transactionId: 42,
+      txRef: "flw_ref_123",
+    });
+  });
 
   it("server-verifies Flutterwave callback identifiers", async () => {
     verify.mockResolvedValue({ data: { status: "successful" } });

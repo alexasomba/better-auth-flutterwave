@@ -26,10 +26,10 @@ jobs:
       NPM_CONFIG_OPTIONAL: "true"
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
           package-manager-cache: false
@@ -37,7 +37,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 12.11.2
+          version: 12.23.0
           standalone: true
           run_install: false
 
@@ -57,6 +57,7 @@ jobs:
         run: pnpm exec vp pack
 
       - name: Inspect packed package manifest
+        id: pack
         shell: bash
         run: |
           PACK_DIR="$RUNNER_TEMP/npm-pack"
@@ -69,6 +70,7 @@ jobs:
             exit 1
           fi
 
+          echo "tarball=$TARBALL" >> "$GITHUB_OUTPUT"
           tar -xOf "$TARBALL" package/package.json > "$PACK_DIR/package.json"
           if grep -q "catalog:" "$PACK_DIR/package.json"; then
             echo "::error ::Packed package.json still contains catalog: specifiers."
@@ -83,6 +85,10 @@ jobs:
 
       - name: Lint package types
         run: pnpm run lint:types
+
+      - name: Test packed plugin across Better Auth releases
+        if: matrix.node == '22'
+        run: node scripts/check-better-auth-compatibility.mjs 1.4.22 1.5.6 1.6.35 1.7.7 1.7.28
 
       - name: TanStack example check
         run: pnpm --dir examples/tanstack run check:ci
@@ -105,3 +111,62 @@ jobs:
         run: |
           pnpm --dir examples/tanstack run build:billing
           pnpm --dir examples/tanstack run wrangler:dry-run
+
+      - name: Validate Next.js and Hono workspace examples
+        if: matrix.node == '22'
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          pnpm --dir examples/nextjs run typecheck
+          pnpm --dir examples/nextjs run build
+          pnpm --dir examples/hono run typecheck
+          pnpm --dir examples/hono run test
+          pnpm --dir examples/hono run build
+
+      - name: Validate the packed creator and standalone starters
+        if: matrix.node == '22'
+        env:
+          PACKAGE_TARBALL: ${{ steps.pack.outputs.tarball }}
+          NEXT_TELEMETRY_DISABLED: "1"
+          WRANGLER_SEND_METRICS: "false"
+        shell: bash
+        run: |
+          ARCHIVES="$RUNNER_TEMP/starter-archives"
+          SOURCE="$RUNNER_TEMP/starter-sources"
+          mkdir -p "$ARCHIVES" "$SOURCE"
+          for TEMPLATE in tanstack nextjs hono; do
+            STARTER="$TEMPLATE-starter"
+            pnpm starter:export "$TEMPLATE" "$SOURCE/$STARTER" --tarball "$PACKAGE_TARBALL"
+            pnpm --dir "$SOURCE/$STARTER" install --lockfile-only --strict-peer-dependencies
+            tar -czf "$ARCHIVES/$STARTER.tar.gz" -C "$SOURCE" "$STARTER"
+          done
+
+          CREATOR="$(node scripts/pack-creator.mjs "$ARCHIVES" "$RUNNER_TEMP/npm-creator")"
+          cd "$RUNNER_TEMP"
+          for TEMPLATE in tanstack nextjs hono; do
+            APP="$RUNNER_TEMP/generated-$TEMPLATE"
+            npm exec --yes --package="file:$CREATOR" -- create-better-auth-flutterwave "$APP" --template "$TEMPLATE"
+            pnpm --dir "$APP" install --frozen-lockfile --strict-peer-dependencies
+          done
+
+          cd "$RUNNER_TEMP/generated-tanstack"
+          pnpm exec tsc6 --noEmit
+          pnpm run check:ci
+          pnpm run test
+          pnpm run db:billing:check
+          pnpm run build
+          pnpm run wrangler:dry-run
+          pnpm run build:billing
+          pnpm run wrangler:dry-run
+
+          cd "$RUNNER_TEMP/generated-nextjs"
+          pnpm run typecheck
+          pnpm run build
+          pnpm run build:worker
+          pnpm run wrangler:dry-run
+
+          cd "$RUNNER_TEMP/generated-hono"
+          pnpm run typecheck
+          pnpm run test
+          pnpm run build

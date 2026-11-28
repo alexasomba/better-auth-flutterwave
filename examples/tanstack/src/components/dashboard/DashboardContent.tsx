@@ -7,6 +7,7 @@ import {
   Scroll,
   User,
 } from "@phosphor-icons/react";
+import { useHydrated } from "@tanstack/react-router";
 import SignOutButton from "./SignOutButton";
 import PaymentManager from "./PaymentManager";
 import TransactionsTable from "./TransactionsTable";
@@ -27,6 +28,8 @@ interface DashboardContentProps {
 }
 
 export default function DashboardContent({ session }: DashboardContentProps) {
+  const hydrated = useHydrated();
+
   return (
     <div className="flex flex-col min-h-screen font-sans">
       <main className="flex-1 flex flex-col items-center justify-center p-8">
@@ -52,6 +55,7 @@ export default function DashboardContent({ session }: DashboardContentProps) {
                 </TabsTrigger>
                 <TabsTrigger
                   value="organizations"
+                  disabled={!hydrated}
                   className="group flex-none w-12 sm:flex-1 sm:w-auto data-active:flex-1 data-active:min-w-32 gap-2 rounded-lg data-active:bg-background data-active:shadow-sm transition-all duration-300 py-2 px-2"
                 >
                   <span className="shrink-0">
@@ -63,6 +67,7 @@ export default function DashboardContent({ session }: DashboardContentProps) {
                 </TabsTrigger>
                 <TabsTrigger
                   value="subscriptions"
+                  disabled={!hydrated}
                   className="group flex-none w-12 sm:flex-1 sm:w-auto data-active:flex-1 data-active:min-w-32 gap-2 rounded-lg data-active:bg-background data-active:shadow-sm transition-all duration-300 py-2 px-2"
                 >
                   <span className="shrink-0">
@@ -74,6 +79,7 @@ export default function DashboardContent({ session }: DashboardContentProps) {
                 </TabsTrigger>
                 <TabsTrigger
                   value="one-time"
+                  disabled={!hydrated}
                   className="group flex-none w-12 sm:flex-1 sm:w-auto data-active:flex-1 data-active:min-w-28 gap-2 rounded-lg data-active:bg-background data-active:shadow-sm transition-all duration-300 py-2 px-2"
                 >
                   <span className="shrink-0">
@@ -85,6 +91,7 @@ export default function DashboardContent({ session }: DashboardContentProps) {
                 </TabsTrigger>
                 <TabsTrigger
                   value="transactions"
+                  disabled={!hydrated}
                   className="group flex-none w-12 sm:flex-1 sm:w-auto data-active:flex-1 data-active:min-w-32 gap-2 rounded-lg data-active:bg-background data-active:shadow-sm transition-all duration-300 py-2 px-2"
                 >
                   <span className="shrink-0">

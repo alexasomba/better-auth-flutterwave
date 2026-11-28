@@ -182,7 +182,7 @@ function billingFixture() {
       options,
       "/webhook",
     )({
-      context: context as any,
+      ...ctx,
       request: new Request("http://localhost:3000/webhook", {
         method: "POST",
         body: raw,
@@ -240,7 +240,7 @@ describe("durable payment recovery", () => {
     const first = verifyTransaction(
       fixture.options,
       "/verify",
-    )({ context: fixture.context as any, body: { txRef: "checkout-1" } });
+    )({ ...fixture.ctx, body: { txRef: "checkout-1" } });
     await vi.waitFor(() => expect(complete).toHaveBeenCalledTimes(1));
     await expect(fixture.webhook()).rejects.toMatchObject({ status: "SERVICE_UNAVAILABLE" });
     release();
@@ -344,7 +344,7 @@ describe("durable payment recovery", () => {
       verifyTransaction(
         fixture.options,
         "/verify",
-      )({ context: fixture.context as any, body: { txRef: "checkout-1" } }),
+      )({ ...fixture.ctx, body: { txRef: "checkout-1" } }),
     ).rejects.toThrow("temporarily unavailable");
     await reconcileFlutterwaveTransaction(fixture.ctx, fixture.options, { txRef: "checkout-1" });
     await fixture.webhook();
@@ -505,7 +505,7 @@ describe("billing lifecycle", () => {
         fixture.options,
         "/verify",
       )({
-        context: fixture.context as any,
+        ...fixture.ctx,
         body: { txRef: "checkout-1" },
         request: new Request("http://localhost:3000/verify", {
           method: "POST",
@@ -522,7 +522,7 @@ describe("billing lifecycle", () => {
       fixture.options,
       "/initialize",
     )({
-      context: fixture.context as any,
+      ...fixture.ctx,
       body: {
         plan: "pro",
         amount: 1,
@@ -543,7 +543,7 @@ describe("billing lifecycle", () => {
       fixture.options,
       "/initialize",
     )({
-      context: fixture.context as any,
+      ...fixture.ctx,
       body: {
         product: "book",
         amount: 1,
@@ -560,16 +560,16 @@ describe("billing lifecycle", () => {
     const initialize = initializeTransaction(fixture.options, "/initialize");
     const body = { plan: "pro", quantity: 2, redirectUrl: "http://localhost:3000/callback" };
     await expect(
-      initialize({ context: fixture.context as any, body: { ...body, product: "book" } }),
+      initialize({ ...fixture.ctx, body: { ...body, product: "book" } }),
     ).rejects.toMatchObject({ status: "BAD_REQUEST" });
     fixture.options.subscription!.plans = [{ name: "pro", amount: 5000, currency: "NGN" }];
-    await expect(initialize({ context: fixture.context as any, body })).rejects.toMatchObject({
+    await expect(initialize({ ...fixture.ctx, body })).rejects.toMatchObject({
       status: "BAD_REQUEST",
     });
     fixture.options.subscription!.plans = [
       { name: "pro", amount: 5000, seatAmount: 1000, currency: "NGN", paymentPlanId: 9 },
     ];
-    await expect(initialize({ context: fixture.context as any, body })).rejects.toMatchObject({
+    await expect(initialize({ ...fixture.ctx, body })).rejects.toMatchObject({
       status: "BAD_REQUEST",
     });
     expect(fixture.fetch).not.toHaveBeenCalled();
@@ -582,7 +582,7 @@ describe("billing lifecycle", () => {
       verifyTransaction(
         fixture.options,
         "/verify",
-      )({ context: fixture.context as any, body: { transactionId: 42 } }),
+      )({ ...fixture.ctx, body: { transactionId: 42 } }),
     ).resolves.toMatchObject({ status: "successful" });
     expect(fixture.rows.flutterwaveTransaction[0].transactionId).toBe(42);
   });
@@ -594,7 +594,7 @@ describe("billing lifecycle", () => {
       verifyTransaction(
         fixture.options,
         "/verify",
-      )({ context: fixture.context as any, body: { transactionId: 42 } }),
+      )({ ...fixture.ctx, body: { transactionId: 42 } }),
     ).rejects.toMatchObject({ status: "UNAUTHORIZED" });
     expect(fixture.rows.flutterwaveTransaction[0].status).toBe("pending");
   });
@@ -612,7 +612,7 @@ describe("billing lifecycle", () => {
     await verifyTransaction(
       fixture.options,
       "/verify",
-    )({ context: fixture.context as any, body: { txRef: "checkout-1" } });
+    )({ ...fixture.ctx, body: { txRef: "checkout-1" } });
     expect(old.status).toBe("canceled");
     expect(current.status).toBe("active");
   });
@@ -644,7 +644,7 @@ describe("billing lifecycle", () => {
     await verifyTransaction(
       fixture.options,
       "/verify",
-    )({ context: fixture.context as any, body: { txRef: "checkout-1" } });
+    )({ ...fixture.ctx, body: { txRef: "checkout-1" } });
     expect(old.status).toBe("canceled");
     expect(current.status).toBe("active");
   });
@@ -656,7 +656,7 @@ describe("billing lifecycle", () => {
     await verifyTransaction(
       fixture.options,
       "/verify",
-    )({ context: fixture.context as any, body: { txRef: "checkout-1" } });
+    )({ ...fixture.ctx, body: { txRef: "checkout-1" } });
     expect(subscription.periodEnd).toEqual(new Date("2026-02-28T12:00:00Z"));
     const start = subscription.periodStart;
     vi.useFakeTimers();
@@ -664,7 +664,7 @@ describe("billing lifecycle", () => {
     await verifyTransaction(
       fixture.options,
       "/verify",
-    )({ context: fixture.context as any, body: { txRef: "checkout-1" } });
+    )({ ...fixture.ctx, body: { txRef: "checkout-1" } });
     expect(subscription.periodStart).toEqual(start);
     expect(subscription.periodEnd).toEqual(new Date("2026-02-28T12:00:00Z"));
   });
@@ -735,6 +735,8 @@ describe("billing lifecycle", () => {
   });
 
   it("preserves paid access for a scheduled provider cancellation", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-10-01T12:00:00Z"));
     const fixture = billingFixture();
     const periodEnd = new Date("2026-11-01T12:00:00Z");
     const subscription = fixture.addSubscription({
@@ -808,7 +810,7 @@ describe("billing lifecycle", () => {
         fixture.options,
         "/webhook",
       )({
-        context: fixture.context as any,
+        ...fixture.ctx,
         request: new Request("http://localhost:3000/webhook", {
           method: "POST",
           body: `${raw} `,
@@ -827,7 +829,7 @@ describe("billing lifecycle", () => {
       fixture.options,
       "/webhook",
     )({
-      context: fixture.context as any,
+      ...fixture.ctx,
       request: new Request("http://localhost:3000/webhook", {
         method: "POST",
         body: JSON.stringify(event),
@@ -863,7 +865,7 @@ describe("billing lifecycle", () => {
         fixture.options,
         "/webhook",
       )({
-        context: fixture.context as any,
+        ...fixture.ctx,
         request: new Request("http://localhost:3000/webhook", {
           method: "POST",
           body: raw,
@@ -944,7 +946,7 @@ describe("billing lifecycle", () => {
     await cancelSubscription(
       fixture.options,
       "/cancel",
-    )({ context: fixture.context as any, body: { subscriptionId: subscription.id } });
+    )({ ...fixture.ctx, body: { subscriptionId: subscription.id } });
     expect(subscription.status).toBe("canceled");
     expect(fixture.sdk.Subscription.cancel).not.toHaveBeenCalled();
   });
@@ -1043,6 +1045,8 @@ describe("billing lifecycle", () => {
   });
 
   it("schedules local cancellation at its paid period and restores it before cancellation", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-10-01T12:00:00Z"));
     const fixture = billingFixture();
     const end = new Date("2026-11-01T12:00:00Z");
     const subscription = fixture.addSubscription({ status: "active", periodEnd: end });
@@ -1050,7 +1054,7 @@ describe("billing lifecycle", () => {
       fixture.options,
       "/cancel",
     )({
-      context: fixture.context as any,
+      ...fixture.ctx,
       body: { subscriptionId: subscription.id, atPeriodEnd: true },
     });
     expect(subscription.cancelAt).toEqual(end);
@@ -1058,13 +1062,13 @@ describe("billing lifecycle", () => {
     await restoreSubscription(
       fixture.options,
       "/restore",
-    )({ context: fixture.context as any, body: { subscriptionId: subscription.id } });
+    )({ ...fixture.ctx, body: { subscriptionId: subscription.id } });
     expect(subscription.cancelAtPeriodEnd).toBe(false);
     await expect(
       restoreSubscription(
         fixture.options,
         "/restore",
-      )({ context: fixture.context as any, body: { subscriptionId: subscription.id } }),
+      )({ ...fixture.ctx, body: { subscriptionId: subscription.id } }),
     ).resolves.toEqual({ status: "active" });
     expect(fixture.sdk.Subscription.activate).not.toHaveBeenCalled();
   });
@@ -1077,7 +1081,7 @@ describe("billing lifecycle", () => {
         fixture.options,
         "/cancel",
       )({
-        context: fixture.context as any,
+        ...fixture.ctx,
         body: { subscriptionId: subscription.id, atPeriodEnd: true },
       }),
     ).rejects.toMatchObject({ status: "BAD_REQUEST" });
@@ -1115,7 +1119,7 @@ describe("billing lifecycle", () => {
       restoreSubscription(
         fixture.options,
         "/restore",
-      )({ context: fixture.context as any, body: { subscriptionId: subscription.id } }),
+      )({ ...fixture.ctx, body: { subscriptionId: subscription.id } }),
     ).rejects.toMatchObject({ status: "BAD_REQUEST" });
     expect(subscription.cancelAtPeriodEnd).toBe(true);
   });
@@ -1150,7 +1154,7 @@ describe("billing lifecycle", () => {
     await cancelSubscription(
       fixture.options,
       "/cancel",
-    )({ context: fixture.context as any, body: { subscriptionId: 9, atPeriodEnd: true } });
+    )({ ...fixture.ctx, body: { subscriptionId: 9, atPeriodEnd: true } });
     expect(subscription.status).toBe("active");
     expect(fixture.sdk.Subscription.cancel).toHaveBeenCalledTimes(1);
     await processScheduledFlutterwaveCancellations(fixture.ctx, fixture.options, { now });

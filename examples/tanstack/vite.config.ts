@@ -8,6 +8,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { cloudflare } from "@cloudflare/vite-plugin";
 
 const config = defineConfig({
+  fmt: { ignorePatterns: ["**/routeTree.gen.ts"] },
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
@@ -29,18 +30,8 @@ const config = defineConfig({
     viteReact(),
   ],
   lint: {
-    jsPlugins: [
-      { name: "@tanstack/query", specifier: "@tanstack/eslint-plugin-query" },
-      { name: "@tanstack/router", specifier: "@tanstack/eslint-plugin-router" },
-    ],
+    jsPlugins: [{ name: "@tanstack/router", specifier: "@tanstack/eslint-plugin-router" }],
     rules: {
-      "@tanstack/query/exhaustive-deps": "error",
-      "@tanstack/query/no-rest-destructuring": "warn",
-      "@tanstack/query/stable-query-client": "error",
-      "@tanstack/query/no-unstable-deps": "error",
-      "@tanstack/query/infinite-query-property-order": "error",
-      "@tanstack/query/no-void-query-fn": "error",
-      "@tanstack/query/mutation-property-order": "error",
       "@tanstack/router/create-route-property-order": "warn",
       "@tanstack/router/route-param-names": "error",
     },

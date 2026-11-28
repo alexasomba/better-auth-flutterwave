@@ -1,7 +1,19 @@
 import { DatabaseSync } from "node:sqlite";
 import { readFile, writeFile } from "node:fs/promises";
-import { getMigrations } from "better-auth/db/migration";
+import type { BetterAuthOptions } from "better-auth";
+import * as databaseExports from "better-auth/db";
 import { createExampleAuthOptions } from "../src/lib/auth-config";
+
+type MigrationModule = {
+  getMigrations: (options: BetterAuthOptions) => Promise<{
+    compileMigrations: () => Promise<string>;
+  }>;
+};
+
+const migrationModulePath = "better-auth/db/migration";
+const getMigrations =
+  (databaseExports as Partial<MigrationModule>).getMigrations ??
+  ((await import(migrationModulePath)) as MigrationModule).getMigrations;
 
 const database = new DatabaseSync(":memory:");
 try {
@@ -13,7 +25,17 @@ try {
     FLUTTERWAVE_SECRET_HASH: "schema-only-hash",
   });
   const migration = await getMigrations(authOptions);
-  const sql = `-- Generated from the installed Better Auth and Flutterwave plugin schemas.\n${await migration.compileMigrations()}\n`;
+  const generated = await migration.compileMigrations();
+  // Older migrations can emit a second unique index for the inline UNIQUE slug.
+  const schema = /^create table "organization" \([^\n]*"slug" text not null unique,/m.test(
+    generated,
+  )
+    ? generated.replace(
+        'create unique index "organization_slug_uidx" on "organization" ("slug");\n\n',
+        "",
+      )
+    : generated;
+  const sql = `-- Generated from the installed Better Auth and Flutterwave plugin schemas.\n${schema}\n`;
   const target = new URL("../migrations/0001_billing.sql", import.meta.url);
   if (process.argv.includes("--check")) {
     if ((await readFile(target, "utf8")) !== sql)
