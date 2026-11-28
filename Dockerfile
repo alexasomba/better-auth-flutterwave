@@ -5,8 +5,14 @@ RUN corepack enable && chown node:node /app
 COPY --chown=node:node . .
 USER node
 RUN --mount=type=cache,id=better-auth-demo-pnpm,target=/home/node/.local/share/pnpm/store,uid=1000,gid=1000 \
-    CI=true pnpm --filter better-auth-flutterwave --filter './examples/tanstack...' install --frozen-lockfile && \
+    CI=true pnpm --filter better-auth-flutterwave --filter './examples/tanstack...' install --frozen-lockfile --store-dir /home/node/.local/share/pnpm/store && \
     pnpm exec vp pack
+
+USER root
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends ca-certificates && \
+    rm -rf /var/lib/apt/lists/*
+USER node
 
 WORKDIR /app/examples/tanstack
 EXPOSE 3000

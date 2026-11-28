@@ -17,3 +17,5 @@
 **/*.db
 **/*.sqlite*
 **/.npmrc
+Dockerfile
+docker-compose.yml
