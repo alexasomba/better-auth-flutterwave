@@ -2,6 +2,17 @@
 
 All notable changes to `better-auth-flutterwave` will be documented in this file.
 
+## [1.0.0](https://github.com/alexasomba/better-auth-flutterwave/compare/v0.4.3...v1.0.0) (2026-11-28)
+
+
+### ⚠ BREAKING CHANGES
+
+* require valid modern Flutterwave webhook signatures ([#71](https://github.com/alexasomba/better-auth-flutterwave/issues/71))
+
+### Bug Fixes
+
+* require valid modern Flutterwave webhook signatures ([#71](https://github.com/alexasomba/better-auth-flutterwave/issues/71)) ([f39f59a](https://github.com/alexasomba/better-auth-flutterwave/commit/f39f59a8f5656e200446b673abbb5608cccc7e96))
+
 ## [0.4.3](https://github.com/alexasomba/better-auth-flutterwave/compare/v0.4.2...v0.4.3) (2026-10-17)
 
 
