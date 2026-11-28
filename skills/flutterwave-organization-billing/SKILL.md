@@ -1,18 +1,21 @@
 ---
 name: flutterwave-organization-billing
-description: Configure local organization ownership and marketplace splits for Flutterwave billing.
+description: Configure Flutterwave organization checkout, authorize billing references, and allowlist marketplace splits.
 metadata:
   library: "better-auth-flutterwave"
-  version: "0.4.3" # x-release-please-version
-compatibility: "Node.js >=22; better-auth ^1.6"
+  library_version: "0.4.3" # x-release-please-version
+compatibility: "Node.js >=22 and Better Auth >=1.4.22 <2"
 ---
 
 # Flutterwave organization billing
 
-Enable `organization.enabled` and use billing roles or `authorizeReference` to authorize members.
-The organization ID is the local billing owner; it is not a Flutterwave customer or subaccount.
-Store the immutable billing email on the native subscription.
+Enable the Better Auth organization plugin and set `organization.enabled` for Flutterwave. Pass
+the local organization ID as `referenceId`. Owners and admins can bill by default; use
+`organization.billingRoles` or `subscription.authorizeReference` when your application needs a
+different authorization policy. Keep the billing email used for provider-native enrollment on its
+subscription record.
 
 Configure marketplace splits separately with `marketplace.allowedSubaccountIds` and optional
-`defaultSplit`. Only existing KYC-approved IDs may be used. Per-checkout overrides must be
-authorized and allowlisted. The plugin does not provision subaccounts.
+`defaultSplit`. Use existing KYC-approved Flutterwave subaccounts. Keep organization IDs and
+provider subaccount IDs separate, and apply the same reference authorization to checkout, listing,
+and subscription actions.

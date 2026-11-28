@@ -76,9 +76,7 @@
     "lint:package": "publint run --strict",
     "lint:types": "node scripts/lint-types-packed.mjs",
     "prepublishOnly": "vp check && vp test run && vp pack && pnpm run lint:package && pnpm run lint:types",
-    "typecheck": "tsc6 -p tsconfig.json --noEmit",
-    "skills:install": "skills-npm --cwd examples/tanstack --yes --force",
-    "skills:dry-run": "skills-npm --cwd examples/tanstack --dry-run --yes --agents universal --force"
+    "typecheck": "tsc6 -p tsconfig.json --noEmit"
   },
   "dependencies": {
     "@better-fetch/fetch": "catalog:",
@@ -91,7 +89,6 @@
     "@vitest/coverage-v8": "catalog:",
     "better-auth": "catalog:",
     "publint": "catalog:",
-    "skills-npm": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:",

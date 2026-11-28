@@ -1,20 +1,24 @@
 ---
 name: flutterwave-testing-fixtures
-description: Create accurate Flutterwave adapter, checkout, webhook, subscription, and reconciliation tests.
+description: Verify Better Auth Flutterwave checkout, webhook, subscription lifecycle, and reconciliation using accurate fixtures.
 metadata:
   library: "better-auth-flutterwave"
-  version: "0.4.3" # x-release-please-version
-compatibility: "Node.js >=22; Vitest; flutterwave-node-v3 1.4.x"
+  library_version: "0.4.3" # x-release-please-version
+compatibility: "Node.js >=22 and Better Auth >=1.4.22 <2"
 ---
 
 # Flutterwave testing fixtures
 
-Inject the SDK-shaped client and `fetch`; do not call the network in unit tests. Validate every
-untyped SDK response through the same Zod schemas used in production.
+Use injected `fetch` or a typed `flutterwaveClient` fixture for deterministic unit tests. Match
+the production response shape and exercise the real validation code. Verify the expected `txRef`,
+amount, currency, and status before fulfillment. Include retries, malformed payloads, duplicate and
+out-of-order events, concurrent updates, encrypted token renewal, and hosted checkout fallback as
+they relate to the change.
 
-Cover exact `txRef`, amount, currency, and status verification; malformed responses; duplicate and
-out-of-order deliveries; numeric plan/subscription IDs; token encryption; hosted-checkout renewal
-fallback; asynchronous refunds; and provider coexistence.
+Sign test webhook payloads over their exact bytes using HMAC-SHA256 and the test `secretHash`.
+Compare the valid case with an invalid signature or altered body. Use the real migrated D1 test
+fixture for scheduled cancellations and uniqueness when testing the persistent demo.
 
-Webhook fixtures use HMAC-SHA256 over the exact raw bytes with `flutterwave-signature` and
-`secretHash`. Include tampered-body and invalid-signature cases.
+From the package repository run `vp test` for the local suite. Set `RUN_INTEGRATION_TESTS=true` for
+the optional provider suite and use sandbox credentials. Treat skipped integration cases and
+simulated provider checkout as distinct from live provider evidence.

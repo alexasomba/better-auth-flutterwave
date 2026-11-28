@@ -1,21 +1,26 @@
 ---
 name: flutterwave-billing-flows
-description: Build verified Flutterwave checkout and subscription flows with Better Auth.
+description: Implement Flutterwave checkout, return verification, and subscription enrollment with Better Auth.
 metadata:
   library: "better-auth-flutterwave"
-  version: "0.4.3" # x-release-please-version
-compatibility: "Node.js >=22; better-auth ^1.6; flutterwave-node-v3 1.4.x"
+  library_version: "0.4.3" # x-release-please-version
+compatibility: "Node.js >=22 and Better Auth >=1.4.22 <2"
 ---
 
 # Flutterwave billing flows
 
-Initialize one-time payments with explicit `amount`, `currency`, `email`, and `redirectUrl` through
-`authClient.flutterwave.transaction.initialize`. The plugin generates `txRef`. Complete the flow
-with `.verify({ transactionId, txRef })`; never fulfill from a redirect alone.
+1. For a signed-in user, call `authClient.flutterwave.transaction.initialize` with an absolute
+   `redirectUrl` and either `plan`, `product`, or explicit `amount` and `currency`. The server
+   resolves the payer email and establishes the local `txRef`. Configured catalog pricing takes precedence.
+2. Redirect to the returned checkout `url`. On return, pass exactly one of numeric `transactionId`
+   or `txRef` to `authClient.flutterwave.transaction.verify`.
+3. Grant value after server verification confirms the successful status, expected `txRef`, amount,
+   and currency. A browser redirect supplies identifiers to verify.
 
-Use `authClient.subscription.create`, `upgrade`, `cancel`, `restore`, and `list` for subscription
-actions. A native subscription starts with card checkout carrying numeric `paymentPlanId`; there is
-no standalone Flutterwave subscription-create operation. Locally managed subscriptions omit
-`paymentPlanId`.
+A native subscription starts with card checkout carrying a numeric `paymentPlanId`. Omit
+`paymentPlanId` for local renewals. The v3 checkout rejects plans configured with a no-charge trial.
 
-Reconciliation, renewals, refunds, plan sync, and subaccount administration are server-only.
+Use `createFlutterwaveV4Adapter` for direct v4 charges in trusted server code. Use Flutterwave-encrypted
+card fields for card inputs. Reuse idempotency keys on retries and verify the charge against your
+pending order. The Better Auth checkout and
+subscription routes use v3.

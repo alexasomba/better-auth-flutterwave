@@ -1,22 +1,23 @@
 ---
 name: flutterwave-webhooks-events
-description: Implement secure and idempotent Flutterwave webhook handling.
+description: Configure Flutterwave webhook signatures, event deduplication, retry behavior, and server verification.
 metadata:
   library: "better-auth-flutterwave"
-  version: "0.4.3" # x-release-please-version
-compatibility: "Node.js >=22; better-auth ^1.6"
+  library_version: "0.4.3" # x-release-please-version
+compatibility: "Node.js >=22 and Better Auth >=1.4.22 <2"
 ---
 
 # Flutterwave webhooks and events
 
-Read the exact raw body. Compute HMAC-SHA256 with the separately configured `secretHash`, compare
-it to `flutterwave-signature` in constant time, persist idempotency, and acknowledge quickly.
+Mount `/flutterwave/webhook` under the Better Auth base path. Preserve raw request bytes.
+`flutterwave-signature` is a base64 HMAC-SHA256 digest using the separate webhook `secretHash`.
+Legacy v3 deliveries use `verif-hash`. The handler verifies headers in constant time and deduplicates
+authenticated deliveries with a unique event record.
 
-Re-verify transactions before granting value. Expect duplicate, delayed, and out-of-order events.
-Use polling/reconciliation for pending transactions, subscriptions, and refunds. Never substitute
-the API secret key for `secretHash` or reserialize JSON before signature verification.
+Grant value only after server verification matches the expected reference, amount, currency, and
+successful status. For v4 events, retrieve the charge and match it to the pending order.
+Reconcile pending v3 transactions or refunds through the trusted server exports.
 
-The handler records completion only after reconciliation and `onEvent` succeed. Failures and busy
-claims return HTTP 503 so delivery can be retried; abandoned claims can be reclaimed after five
-minutes. Application callbacks must be idempotent because delivery is at least once, including a
-crash after external work succeeds but before its completion is persisted.
+Callbacks must be idempotent and complete promptly. A busy claim or failed processing returns
+HTTP 503. Abandoned claims can be retried after five minutes. External work can run again if a
+process stops before recording its successful checkpoint.
