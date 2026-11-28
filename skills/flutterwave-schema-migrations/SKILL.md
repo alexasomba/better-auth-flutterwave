@@ -3,7 +3,7 @@ name: flutterwave-schema-migrations
 description: Generate and migrate the Better Auth Flutterwave database schema. Use for new installs, schema changes, webhook event uniqueness, and Cloudflare D1 migrations.
 metadata:
   library: "better-auth-flutterwave"
-  library_version: "1.0.0" # x-release-please-version
+  library_version: "1.0.1" # x-release-please-version
 compatibility: "Node.js >=22 and Better Auth >=1.4.22 <2"
 ---
 

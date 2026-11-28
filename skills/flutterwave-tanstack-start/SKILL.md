@@ -3,7 +3,7 @@ name: flutterwave-tanstack-start
 description: Integrate Flutterwave payments into TanStack Start with Better Auth. Use for authenticated checkout, callback verification, and scheduled billing on Cloudflare D1.
 metadata:
   library: "better-auth-flutterwave"
-  library_version: "1.0.0" # x-release-please-version
+  library_version: "1.0.1" # x-release-please-version
 compatibility: "Node.js >=22 and Better Auth >=1.4.22 <2"
 ---
 

@@ -2,6 +2,19 @@
 
 All notable changes to `better-auth-flutterwave` will be documented in this file.
 
+## [1.0.1](https://github.com/alexasomba/better-auth-flutterwave/compare/v1.0.0...v1.0.1) (2026-11-28)
+
+
+### Miscellaneous Chores
+
+* add contributor tooling and Docker demo ([#76](https://github.com/alexasomba/better-auth-flutterwave/issues/76)) ([e2aee0f](https://github.com/alexasomba/better-auth-flutterwave/commit/e2aee0f5f4e07c8a8e3285898b12424d1680e197))
+* **starters:** remove TanStack Devtools from Flutterwave ([#73](https://github.com/alexasomba/better-auth-flutterwave/issues/73)) ([5c1833b](https://github.com/alexasomba/better-auth-flutterwave/commit/5c1833bae359f6e0904eef41c21dc26c8a6e2013))
+
+
+### Documentation
+
+* **skills:** improve Flutterwave skill discovery ([#75](https://github.com/alexasomba/better-auth-flutterwave/issues/75)) ([55be72c](https://github.com/alexasomba/better-auth-flutterwave/commit/55be72c4a2a2bb81c498a0156b570ecc40a385a8))
+
 ## [1.0.0](https://github.com/alexasomba/better-auth-flutterwave/compare/v0.4.3...v1.0.0) (2026-11-28)
 
 
