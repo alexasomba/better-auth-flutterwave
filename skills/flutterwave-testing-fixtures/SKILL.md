@@ -1,13 +1,15 @@
 ---
 name: flutterwave-testing-fixtures
-description: Verify Better Auth Flutterwave checkout, webhook, subscription lifecycle, and reconciliation using accurate fixtures.
+description: Test Better Auth Flutterwave checkout, signed webhooks, renewals, and reconciliation. Use provider fixtures, Cloudflare D1 tests, or Flutterwave sandbox integration tests.
 metadata:
   library: "better-auth-flutterwave"
   library_version: "1.0.0" # x-release-please-version
 compatibility: "Node.js >=22 and Better Auth >=1.4.22 <2"
 ---
 
-# Flutterwave testing fixtures
+# Test Flutterwave payments and webhooks with Better Auth
+
+Use Flutterwave response fixtures and signed webhook payloads to check transaction verification, duplicate events, and renewal behavior.
 
 Use injected `fetch` or a typed `flutterwaveClient` fixture for deterministic unit tests. Match
 the production response shape and exercise the real validation code. Verify the expected `txRef`,

@@ -1,13 +1,15 @@
 ---
 name: flutterwave-catalog-limits
-description: Configure Flutterwave payment plans, local products, subscription seats, and entitlement limits.
+description: Configure Flutterwave payment plans and fixed-price products with Better Auth. Use for subscription seat pricing, team limits, and organization entitlements.
 metadata:
   library: "better-auth-flutterwave"
   library_version: "1.0.0" # x-release-please-version
 compatibility: "Node.js >=22 and Better Auth >=1.4.22 <2"
 ---
 
-# Flutterwave catalog and limits
+# Flutterwave payment plans, products, and seat limits
+
+Configure Better Auth catalog pricing, sync provider payment plans, and enforce seat or team limits from application mutations.
 
 Choose a server-configured plan or product for fixed-price checkout. A plan's base price includes
 the first seat and each additional seat adds `seatAmount`. A product's price is multiplied by

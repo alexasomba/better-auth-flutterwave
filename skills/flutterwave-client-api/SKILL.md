@@ -1,13 +1,15 @@
 ---
 name: flutterwave-client-api
-description: Wire or review Better Auth Flutterwave browser actions for transactions, subscriptions, and catalog reads.
+description: Wire the Better Auth Flutterwave browser client for payment initialization, transaction verification, catalog reads, and subscription actions.
 metadata:
   library: "better-auth-flutterwave"
   library_version: "1.0.0" # x-release-please-version
 compatibility: "Node.js >=22 and Better Auth >=1.4.22 <2"
 ---
 
-# Flutterwave client API
+# Flutterwave browser client API for Better Auth
+
+Register the Flutterwave client plugin and use typed browser actions for payments, subscriptions, and catalog queries.
 
 Register `flutterwaveClient()` through the package's `/client` export. Use
 `authClient.flutterwave.transaction.initialize`, `.verify`, and `.list` for payments and
