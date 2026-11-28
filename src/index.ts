@@ -153,7 +153,10 @@ export const flutterwave = <
     },
     schema: getSchema(routeOptions),
     init: (ctx) => {
-      if (options.organization?.enabled === true && !ctx.hasPlugin("organization")) {
+      if (
+        options.organization?.enabled === true &&
+        ctx.options.plugins?.some((plugin) => plugin.id === "organization") !== true
+      ) {
         ctx.logger.error(
           "Flutterwave organization billing requires the Better Auth organization plugin.",
         );

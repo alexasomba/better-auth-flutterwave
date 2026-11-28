@@ -41,7 +41,7 @@ export default function PaymentManager({ activeTab }: { activeTab: "subscription
   const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
   const [transactions, setTransactions] = useState<FlutterwaveTransaction[]>([]);
   const [organizations, setOrganizations] = useState<Organization[]>([]);
-  const [selectedBillingTarget, setSelectedBillingTarget] = useState("");
+  const [selectedBillingTarget, setSelectedBillingTarget] = useState("personal");
   const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(true);
   const [busyKey, setBusyKey] = useState<string | null>(null);
@@ -87,12 +87,13 @@ export default function PaymentManager({ activeTab }: { activeTab: "subscription
     setBusyKey(key);
     setMessage(null);
     try {
+      const personal = selectedBillingTarget === "personal";
       const checkoutInput = {
         ...input,
-        quantity,
-        referenceId: selectedBillingTarget === "" ? undefined : selectedBillingTarget,
-        redirectUrl: `${window.location.origin}/billing/flutterwave/callback`,
-      } as Parameters<typeof flutterwaveActions.transaction.initialize>[0];
+        quantity: personal ? 1 : quantity,
+        referenceId: personal ? undefined : selectedBillingTarget,
+        redirectUrl: new URL("/billing/flutterwave/callback", window.location.origin).href,
+      };
       const result = await flutterwaveActions.transaction.initialize(checkoutInput, {
         throw: true,
       });

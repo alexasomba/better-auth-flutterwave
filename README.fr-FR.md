@@ -13,6 +13,8 @@ les webhooks, les remboursements et le rapprochement.
 npm install better-auth better-auth-flutterwave
 ```
 
+Le plugin prend en charge Better Auth `>=1.4.22 <2`. Les tests du paquet couvrent les versions 1.4.22, 1.5.6, 1.6.35, 1.7.7 et 1.7.28. La démo TanStack utilise la version 1.7.28.
+
 Node.js 22.22.2 ou une version ultérieure est requis. Le développement et la CI utilisent Node 22.23.3, défini dans `.node-version`, ainsi que pnpm 12.11.2. L’environnement de test jsdom actuel fixe le niveau de correctif minimal de Node 22.
 
 ## Configuration

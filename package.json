@@ -81,12 +81,11 @@
     "skills:dry-run": "skills-npm --cwd examples/tanstack --dry-run --yes --agents universal --force"
   },
   "dependencies": {
-    "better-call": "catalog:",
+    "@better-fetch/fetch": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "catalog:",
-    "@better-fetch/fetch": "catalog:",
     "@tanstack/intent": "catalog:",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
@@ -99,7 +98,7 @@
     "vitest": "catalog:"
   },
   "peerDependencies": {
-    "better-auth": "catalog:"
+    "better-auth": ">=1.4.22 <2"
   },
   "engines": {
     "node": ">=22.0.0"

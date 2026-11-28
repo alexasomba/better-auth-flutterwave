@@ -735,6 +735,8 @@ describe("billing lifecycle", () => {
   });
 
   it("preserves paid access for a scheduled provider cancellation", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-10-01T12:00:00Z"));
     const fixture = billingFixture();
     const periodEnd = new Date("2026-11-01T12:00:00Z");
     const subscription = fixture.addSubscription({
@@ -1043,6 +1045,8 @@ describe("billing lifecycle", () => {
   });
 
   it("schedules local cancellation at its paid period and restores it before cancellation", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-10-01T12:00:00Z"));
     const fixture = billingFixture();
     const end = new Date("2026-11-01T12:00:00Z");
     const subscription = fixture.addSubscription({ status: "active", periodEnd: end });

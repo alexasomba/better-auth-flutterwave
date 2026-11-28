@@ -24,91 +24,53 @@ async function createOrganization(page: Page, name = uniqueName("Acme Test Co"))
   return name;
 }
 
-test.describe("TanStack example dashboard flows", () => {
-  test.describe.configure({ mode: "serial" });
+test("covers organization subscriptions, personal checkout, and callback states", async ({
+  page,
+  baseURL,
+}) => {
+  await signInAnonymously(page);
+  const organizationName = await createOrganization(page);
+  await expect(page.getByText("Organization Billing")).toBeVisible();
+  await expect(page.getByText("Owners and admins can manage billing")).toBeVisible();
 
-  test("covers organizations, billing tabs, checkout initialization, and callback states", async ({
-    page,
-  }) => {
-    await signInAnonymously(page);
-    const organizationName = await createOrganization(page);
-
-    await expect(page.getByText("Organization Billing")).toBeVisible();
-    await expect(page.getByText("Owners and admins can manage billing")).toBeVisible();
-
-    await page.getByRole("tab", { name: "Subscriptions" }).click();
-    await expect(page.getByText("Subscription Plans")).toBeVisible();
-    await expect(page.getByText("Better Auth Config Plans")).toBeVisible();
-    await expect(page.getByText("Trusted Server Operations")).toBeVisible();
-
-    let subscriptionInitializePayload: unknown;
-    await page.route("**/api/auth/flutterwave/initialize-transaction", async (route) => {
-      subscriptionInitializePayload = route.request().postDataJSON();
-      await route.fulfill({
-        contentType: "application/json",
-        body: JSON.stringify({
-          reference: "e2e_subscribe",
-          accessCode: "access_e2e",
-          redirect: false,
-        }),
-      });
+  const callbackUrl = new URL("/billing/flutterwave/callback", baseURL).href;
+  const checkoutRequests: Record<string, unknown>[] = [];
+  await page.route("**/api/auth/flutterwave/transaction/initialize", async (route) => {
+    checkoutRequests.push(route.request().postDataJSON());
+    await route.fulfill({
+      json: { kind: "checkout", url: callbackUrl, txRef: "e2e_checkout", redirect: true },
     });
-
-    await page.getByRole("combobox").first().click();
-    await page.getByRole("option", { name: organizationName }).click();
-    await page.getByLabel("Number of Seats").fill("5");
-    await page
-      .getByRole("button", { name: /Subscribe Now|Start \d+-Day Trial/ })
-      .first()
-      .click();
-
-    await expect
-      .poll(() => subscriptionInitializePayload)
-      .toMatchObject({
-        callbackURL: "http://localhost:3000/billing/flutterwave/callback",
-        quantity: 5,
-      });
-
-    await page.getByRole("tab", { name: "One-Time" }).click();
-    await expect(page.getByText("One-Time Payments")).toBeVisible();
-    await expect(page.getByText("Better Auth Config Products")).toBeVisible();
-    await expect(page.getByText("Flutterwave->DB Synced Products")).toBeVisible();
-
-    let productInitializePayload: unknown;
-    await page.unroute("**/api/auth/flutterwave/initialize-transaction");
-    await page.route("**/api/auth/flutterwave/initialize-transaction", async (route) => {
-      productInitializePayload = route.request().postDataJSON();
-      await route.fulfill({
-        contentType: "application/json",
-        body: JSON.stringify({
-          reference: "e2e_product",
-          accessCode: "access_e2e",
-          redirect: false,
-        }),
-      });
-    });
-
-    await page
-      .getByRole("button", { name: /Buy Now|Purchase/ })
-      .first()
-      .click();
-
-    await expect
-      .poll(() => productInitializePayload)
-      .toMatchObject({
-        callbackURL: "http://localhost:3000/billing/flutterwave/callback",
-      });
-    expect(productInitializePayload).toEqual(
-      expect.objectContaining({ product: expect.any(String) }),
-    );
-
-    await page.getByRole("tab", { name: "Transactions" }).click();
-    await expect(page.getByText("Transaction History")).toBeVisible();
-    await expect(page.getByText("Reference")).toBeVisible();
-    await expect(page.getByText("Billed To")).toBeVisible();
-
-    await page.goto("/billing/flutterwave/callback");
-
-    await expect(page.getByText("No reference provided.")).toBeVisible();
   });
+
+  await page.getByRole("tab", { name: "Subscriptions" }).click();
+  await expect(page.getByText("Flutterwave subscription plans")).toBeVisible();
+  await page.getByRole("combobox").click();
+  await page.getByRole("option", { name: organizationName }).click();
+  await page.getByLabel("Number of Seats").fill("5");
+  await page.getByText("team", { exact: true }).locator("../..").getByRole("button").click();
+  await expect(page).toHaveURL(callbackUrl);
+  expect(checkoutRequests[0]).toMatchObject({
+    plan: "team",
+    redirectUrl: callbackUrl,
+    quantity: 5,
+    referenceId: expect.any(String),
+  });
+  await expect(page.getByText("Missing payment details")).toBeVisible();
+
+  await page.goto("/dashboard");
+  await page.getByRole("tab", { name: "One-Time" }).click();
+  await expect(page.getByText("One-time products")).toBeVisible();
+  await page.getByRole("button", { name: "Buy", exact: true }).first().click();
+  await expect(page).toHaveURL(callbackUrl);
+  expect(checkoutRequests[1]).toMatchObject({
+    product: "50 Credits Pack",
+    redirectUrl: callbackUrl,
+    quantity: 1,
+  });
+  expect(checkoutRequests[1]).not.toHaveProperty("referenceId");
+
+  await page.goto("/dashboard");
+  await page.getByRole("tab", { name: "Transactions" }).click();
+  await expect(page.getByText("Transaction History")).toBeVisible();
+  await expect(page.getByRole("columnheader", { name: "Flutterwave ID" })).toBeVisible();
 });

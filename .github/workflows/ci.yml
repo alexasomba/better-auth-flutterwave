@@ -84,6 +84,10 @@ jobs:
       - name: Lint package types
         run: pnpm run lint:types
 
+      - name: Test packed plugin across Better Auth releases
+        if: matrix.node == '22'
+        run: node scripts/check-better-auth-compatibility.mjs 1.4.22 1.5.6 1.6.35 1.7.7 1.7.28
+
       - name: TanStack example check
         run: pnpm --dir examples/tanstack run check:ci
 

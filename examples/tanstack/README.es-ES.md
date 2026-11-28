@@ -8,6 +8,8 @@ cancelación/restauración de suscripciones, historial de transacciones y operac
 
 ## Entorno
 
+Crea `examples/tanstack/.dev.vars` para el desarrollo local.
+
 ```env
 FLUTTERWAVE_PUBLIC_KEY=FLWPUBK_TEST-...
 FLUTTERWAVE_SECRET_KEY=FLWSECK_TEST-...
@@ -18,11 +20,12 @@ BETTER_AUTH_URL=http://localhost:3000
 
 Usa Node 22.23.3 (mínimo 22.22.2) y pnpm 12.11.2. Vite+ administra el runtime fijado y el ejecutable nativo de pnpm. El formato y el lint usan `vp fmt` y `vp lint`, incluidas las reglas de TanStack Query y Router.
 
-Instala y ejecuta desde la raíz del repositorio:
+Instala y ejecuta desde la raíz del repositorio. La demo usa Better Auth 1.7.28.
 
 ```bash
 vp install
-vp dev
+vp pack
+vp -C examples/tanstack run dev
 ```
 
 ## Flujo demostrado
@@ -37,9 +40,9 @@ vp dev
 6. La cancelación/restauración de suscripciones y las listas de transacciones leen los
    registros con espacio de nombres del proveedor. La demo predeterminada los mantiene en memoria y los pierde cuando se reinicia el aislamiento del Worker.
 
-Un plan nativo se configura con un `paymentPlanId` numérico y comienza con un checkout con tarjeta. Un plan local
-omite ese ID y demuestra pruebas gratuitas, periodos, asientos, límites y renovaciones gestionados localmente.
-renewals.
+Para configurar la facturación nativa del plan Pro, asigna a `FLUTTERWAVE_PRO_PAYMENT_PLAN_ID`
+un ID numérico positivo de la misma cuenta de pruebas de Flutterwave. De forma predeterminada,
+el catálogo usa facturación local con precios por asiento para los planes Team y Business.
 
 Los productos y el inventario de este ejemplo son locales. Flutterwave no ofrece el catálogo de productos remoto
 que usa la aplicación.
