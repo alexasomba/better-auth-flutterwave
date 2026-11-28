@@ -1,13 +1,15 @@
 ---
 name: flutterwave-tanstack-start
-description: Integrate Better Auth Flutterwave into TanStack Start and configure D1-backed scheduled billing.
+description: Integrate Flutterwave payments into TanStack Start with Better Auth. Use for authenticated checkout, callback verification, and scheduled billing on Cloudflare D1.
 metadata:
   library: "better-auth-flutterwave"
   library_version: "1.0.0" # x-release-please-version
 compatibility: "Node.js >=22 and Better Auth >=1.4.22 <2"
 ---
 
-# Flutterwave with TanStack Start
+# Flutterwave payments in TanStack Start with Better Auth
+
+Run Flutterwave checkout in a TanStack Start app and add Cloudflare D1 when billing records and scheduled renewals need to persist.
 
 1. Attach Better Auth to a server route and keep payment credentials in server-only bindings.
    Register `flutterwaveClient()` in the browser and wait for hydration before enabling interactive auth controls.

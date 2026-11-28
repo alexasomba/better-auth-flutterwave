@@ -115,9 +115,20 @@ The export uses this repository’s plugin version from npm. For an unpublished 
 `vp pack` and `pnpm pack --pack-destination ./starter-pack`, then pass
 `--tarball ./starter-pack/<package>.tgz` to the export command.
 
-## Agent skills
+## Better Auth Flutterwave agent skills
 
-The package ships [ten agent skills](skills/) alongside its code.
+- [Set up Flutterwave payments with Better Auth](skills/better-auth-flutterwave-setup/SKILL.md)
+- [Flutterwave checkout and payment verification with Better Auth](skills/flutterwave-billing-flows/SKILL.md)
+- [Flutterwave payment plans, products, and seat limits](skills/flutterwave-catalog-limits/SKILL.md)
+- [Flutterwave browser client API for Better Auth](skills/flutterwave-client-api/SKILL.md)
+- [Flutterwave subscription renewals and cancellations](skills/flutterwave-local-subscriptions/SKILL.md)
+- [Flutterwave organization billing and marketplace splits](skills/flutterwave-organization-billing/SKILL.md)
+- [Better Auth Flutterwave database schema and migrations](skills/flutterwave-schema-migrations/SKILL.md)
+- [Flutterwave payments in TanStack Start with Better Auth](skills/flutterwave-tanstack-start/SKILL.md)
+- [Test Flutterwave payments and webhooks with Better Auth](skills/flutterwave-testing-fixtures/SKILL.md)
+- [Flutterwave webhook signature verification and event handling](skills/flutterwave-webhooks-events/SKILL.md)
+
+Install the package to discover the same guides with pnpm or TanStack Intent.
 
 - With [pnpm 12.11 or newer](https://pnpm.io/agent-skills), install the package directly in your
   project and run `pnpm approve` to review its skills. pnpm links approved skills into your

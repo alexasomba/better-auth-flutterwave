@@ -1,13 +1,15 @@
 ---
 name: flutterwave-billing-flows
-description: Implement Flutterwave checkout, return verification, and subscription enrollment with Better Auth.
+description: Build Flutterwave hosted checkout and server-side transaction verification with Better Auth. Use for one-time payments, callback handling, and native subscription enrollment.
 metadata:
   library: "better-auth-flutterwave"
   library_version: "1.0.0" # x-release-please-version
 compatibility: "Node.js >=22 and Better Auth >=1.4.22 <2"
 ---
 
-# Flutterwave billing flows
+# Flutterwave checkout and payment verification with Better Auth
+
+Initialize Flutterwave checkout for a signed-in payer, verify the transaction on the server after the callback, and enroll card checkout in a native subscription when applicable.
 
 1. For a signed-in user, call `authClient.flutterwave.transaction.initialize` with an absolute
    `redirectUrl` and either `plan`, `product`, or explicit `amount` and `currency`. The server
