@@ -3,7 +3,7 @@ name: flutterwave-billing-flows
 description: Build Flutterwave hosted checkout and server-side transaction verification with Better Auth. Use for one-time payments, callback handling, and native subscription enrollment.
 metadata:
   library: "better-auth-flutterwave"
-  library_version: "1.0.1" # x-release-please-version
+  library_version: "1.0.2" # x-release-please-version
 compatibility: "Node.js >=22 and Better Auth >=1.4.22 <2"
 ---
 
