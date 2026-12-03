@@ -31,7 +31,7 @@ catalog:
   "hono": "^4.13.23"
   "jsdom": "^31.0.1"
   # Better Auth 1.4 and 1.5 import migration constants that Kysely 0.29 moved.
-  "kysely": "0.28.20"
+  "kysely": "0.29.9"
   "kysely-d1": "0.4.0"
   "miniflare": "5.20261123.1-beta"
   "next": "16.4.6"
