@@ -3,7 +3,7 @@ name: better-auth-flutterwave-setup
 description: Set up Flutterwave payments in Better Auth by registering the server and browser plugins, configuring credentials, and applying the initial database schema.
 metadata:
   library: "better-auth-flutterwave"
-  library_version: "1.0.2" # x-release-please-version
+  library_version: "1.0.3" # x-release-please-version
 compatibility: "Node.js >=22 and Better Auth >=1.4.22 <2"
 ---
 

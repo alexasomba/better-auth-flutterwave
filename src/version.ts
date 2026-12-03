@@ -1,1 +1,1 @@
-export const PACKAGE_VERSION = "1.0.2"; // x-release-please-version
+export const PACKAGE_VERSION = "1.0.3"; // x-release-please-version
