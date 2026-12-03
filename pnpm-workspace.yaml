@@ -23,8 +23,8 @@ catalog:
   "@types/react": "^19.3.3"
   "@types/react-dom": "^19.3.0"
   "@vitejs/plugin-react": "^6.3.0"
-  "@vitest/coverage-v8": 5.1.1
-  "@vitest/ui": 5.1.1
+  "@vitest/coverage-v8": 5.1.2
+  "@vitest/ui": 5.1.2
   "better-auth": "1.7.28"
   "class-variance-authority": "^0.7.1"
   "clsx": "^2.1.1"
@@ -45,7 +45,7 @@ catalog:
   "typescript": "7.0.2"
   "vite": npm:@voidzero-dev/vite-plus-core@8.3.8001
   "vite-plus": 1.8.0
-  "vitest": 5.1.1
+  "vitest": 5.1.2
   # Match @cloudflare/vite-plugin's Wrangler and Miniflare release family.
   "wrangler": "4.168.0"
   "zod": "^4.6.7"
