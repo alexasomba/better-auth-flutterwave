@@ -2,6 +2,13 @@
 
 All notable changes to `better-auth-flutterwave` will be documented in this file.
 
+## [1.0.3](https://github.com/alexasomba/better-auth-flutterwave/compare/v1.0.2...v1.0.3) (2026-12-03)
+
+
+### Miscellaneous Chores
+
+* **deps:** bump the vite-toolchain group with 3 updates ([#81](https://github.com/alexasomba/better-auth-flutterwave/issues/81)) ([0a50cfb](https://github.com/alexasomba/better-auth-flutterwave/commit/0a50cfbbb995664b0accb359f2b65ea217f4e375))
+
 ## [1.0.2](https://github.com/alexasomba/better-auth-flutterwave/compare/v1.0.1...v1.0.2) (2026-11-28)
 
 

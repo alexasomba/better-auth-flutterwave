@@ -3,7 +3,7 @@ name: flutterwave-local-subscriptions
 description: Implement application-managed Flutterwave subscriptions with Better Auth. Use for tokenized recurring payments, renewal retries, and period-end cancellation.
 metadata:
   library: "better-auth-flutterwave"
-  library_version: "1.0.2" # x-release-please-version
+  library_version: "1.0.3" # x-release-please-version
 compatibility: "Node.js >=22 and Better Auth >=1.4.22 <2"
 ---
 
